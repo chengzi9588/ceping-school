@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>51CTO甄才测评 · 高校技能测评平台</title>
+  <title>51CTO甄才测评 · 标准化技能测评平台</title>
   <style>
     /* ===== 设计令牌 · 全站唯一来源 =====
-       三端（官网 / 学员端 / 管理后台）共用同一套色板、圆角、阴影与字阶。
+       三端（官网 / 考生端 / 管理后台）共用同一套色板、圆角、阴影与字阶。
        旧变量名保留并映射到新色板，避免逐处替换引用。 */
     :root {
       /* 品牌色 */
@@ -134,6 +134,9 @@
     .public .nav { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; color: var(--n600); position: absolute; left: 50%; transform: translateX(-50%); }
     .public .nav a { transition: color 0.2s; }
     .public .nav a:hover { color: var(--brand); }
+    .public .site-tabs { display: flex; gap: 4px; padding: 4px; background: var(--n100); border-radius: var(--r-sm); position: absolute; left: 50%; transform: translateX(-50%); }
+    .public .site-tabs button { height: 34px; padding: 0 22px; border: 0; border-radius: 6px; background: transparent; color: var(--n500); font-size: 14px; cursor: pointer; }
+    .public .site-tabs button.active { background: var(--n0); color: var(--brand); font-weight: 600; box-shadow: var(--e1); }
     
     /* ===== 按钮：4 个变体 × 3 个尺寸，三端通用 ===== */
     .btn {
@@ -215,6 +218,27 @@
     }
     .public .hero-lead { font-size: 17px; line-height: 1.78; color: var(--n300); margin: 0 auto 34px; max-width: 660px; }
     .public .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* 官网公开测评 Tab */
+    .public-assess-hero { padding: 76px 24px 70px; background: var(--n900); text-align: center; color: var(--n0); position: relative; overflow: hidden; }
+    .public-assess-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0,rgba(37,99,235,.28),transparent 55%); }
+    .public-assess-hero > * { position: relative; }
+    .public-assess-hero h1 { margin: 0 0 15px; font-size: 38px; letter-spacing: -.03em; }
+    .public-assess-hero p { max-width: 620px; margin: 0 auto; color: var(--n300); font-size: 16px; line-height: 1.8; }
+    .public-assess-wrap { padding: 58px max(5vw,24px) 76px; background: var(--n50); min-height: 480px; }
+    .public-assess-inner { max-width: 1200px; margin: 0 auto; }
+    .public-assess-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+    .public-assess-head h2 { margin: 0 0 7px; font-size: 25px; }
+    .public-assess-head p { margin: 0; color: var(--n400); font-size: 13px; }
+    .public-assess-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .public-assess-card { display: flex; flex-direction: column; background: var(--n0); border: 1px solid var(--n200); border-radius: var(--r-lg); padding: 24px; transition: .25s ease; }
+    .public-assess-card:hover { transform: translateY(-3px); border-color: var(--brand-border); box-shadow: var(--e2); }
+    .public-assess-card h3 { margin: 0 0 10px; font-size: 18px; }
+    .public-assess-card > p { margin: 0 0 18px; min-height: 44px; color: var(--n500); font-size: 13px; line-height: 1.7; }
+    .public-assess-meta { display: flex; gap: 14px; margin: 16px 0 20px; color: var(--n400); font-size: 12px; }
+    .public-assess-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .public-assess-meta svg { width: 14px; height: 14px; }
+    .public-assess-card .btn { width: 100%; margin-top: auto; }
 
     /* 指标卡带：底色一半深一半浅，卡片跨在分界线上，缝合 hero 与下一区块 */
     .public .metrics-band {
@@ -327,6 +351,7 @@
       .public .scene-grid { grid-template-columns: 1fr; }
       .public .faq-grid { grid-template-columns: 1fr; }
       .public .irt-arrow { display: none; }
+      .public-assess-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
 
     .public .section { padding: 100px max(5vw, 24px); }
@@ -425,15 +450,24 @@
     
     .demo-accounts { border-top: 1px solid var(--n200); margin-top: 40px; padding-top: 32px; }
     .demo-accounts > span { display: block; font-size: 14px; font-weight: 500; color: var(--n500); margin-bottom: 16px; }
-    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
     .demo-role { text-align: left; border: 1px solid var(--n200); border-radius: var(--r-md); background: var(--n50); padding: 20px; cursor: pointer; transition: all .2s; }
     .demo-role:hover { border-color: var(--n300); background: white; box-shadow: var(--e1); }
     .demo-role b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; color: var(--n900); }
     .demo-role small { color: var(--n500); font-size: 13px; }
-/* ===== 管理后台外壳：浅色侧边栏，与官网/学员端同一套明亮语言 ===== */
+/* ===== 管理后台外壳：浅色侧边栏，与官网/考生端同一套明亮语言 ===== */
     .shell { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; background: var(--n50); }
-    .sidebar { background: var(--n0); color: var(--n700); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; }
-    .sidebar .brand { padding: 0 8px 26px; color: var(--n900); }
+    .sidebar {
+      position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+      background: var(--n0); color: var(--n700); border-right: 1px solid var(--line);
+      padding: 20px 14px; display: flex; flex-direction: column;
+    }
+    .tenant { display: flex; align-items: center; gap: 11px; min-height: 48px; margin: 0 4px 20px; padding: 0 6px; }
+    .tenant-mark { display: grid; place-items: center; width: 40px; height: 40px; flex: none; margin: 0; border-radius: 10px; background: var(--g-brand); color: var(--n0); box-shadow: 0 7px 16px -8px rgba(37,99,235,.8); font-size: 22px; line-height: 1; font-weight: 800; }
+    .tenant-logo { width: 40px; height: 40px; flex: none; display: block; object-fit: contain; border-radius: 10px; background: var(--n0); border: 1px solid var(--n100); }
+    .tenant > div { min-width: 0; }
+    .tenant > div > span { display: block; margin-top: 3px; font-size: 11px; color: var(--n400); line-height: 1.3; }
+    .tenant b { display: block; font-size: 14px; font-weight: 700; color: var(--n900); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .side-nav { display: flex; flex-direction: column; gap: 4px; }
     .side-nav button {
       display: flex; align-items: center; gap: 11px; width: 100%; border: 0; color: var(--n500);
@@ -444,6 +478,8 @@
     .side-nav button.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
     .side-nav button svg { width: 18px; height: 18px; flex: none; }
     .nav-icon { width: 18px; display: grid; place-items: center; }
+    .side-powered { margin-top: auto; padding: 16px 10px 2px; border-top: 1px solid var(--n100); font-size: 10px; line-height: 1.6; color: var(--n300); }
+    .side-powered b { display: block; color: var(--n400); font-size: 11px; font-weight: 500; }
     .avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: var(--n0); font-weight: 600; font-size: var(--fs-sm); }
     .main { min-width: 0; }
     .app-header {
@@ -474,6 +510,9 @@
     .badge-gray { color: var(--n500); background: var(--n100); }
     .badge-orange { color: #b45309; background: var(--warn-soft); }
     .badge-blue { color: var(--brand); background: var(--brand-soft); }
+    .badge-red { color: #b91c1c; background: #fef2f2; }
+    .skill-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .skill-tags > span { padding: 5px 9px; border-radius: var(--r-pill); background: var(--brand-soft); color: var(--brand); font-size: 12px; }
     .actions { display: flex; gap: 10px; }
     .link-btn { border: 0; background: none; color: var(--brand); padding: 0; font-size: var(--fs-xs); }
     .link-btn:hover { color: var(--brand-dark); text-decoration: underline; }
@@ -514,6 +553,7 @@
     .icon-btn { width: var(--h-sm); height: var(--h-sm); display: inline-grid; place-items: center; border: 1px solid var(--n300); border-radius: var(--r-sm); background: var(--n0); color: var(--n500); cursor: pointer; transition: all .2s; }
     .icon-btn:hover { border-color: var(--brand-border); color: var(--brand); background: #f8fbff; }
     .icon-btn.danger:hover { border-color: #fca5a5; color: var(--danger); background: #fef2f2; }
+    .icon-btn:disabled { opacity: .38; cursor: not-allowed; pointer-events: none; }
     .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 20px; font-size: 13px; color: var(--n400); }
     .pager button { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid var(--line); background: var(--n0); border-radius: var(--r-sm); font-size: 13px; color: var(--n600); cursor: pointer; }
     .pager button.active { background: var(--brand); border-color: var(--brand); color: var(--n0); }
@@ -529,6 +569,18 @@
     .form-note { background: #fff8ed; border-radius: var(--r-md); padding: 14px 16px; font-size: 13px; color: #b45309; line-height: 1.7; margin: 4px 0 24px; display: flex; gap: 10px; }
     .form-note svg { flex: none; color: #d97706; margin-top: 2px; }
     .form-foot { display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--n100); padding-top: 24px; }
+    .permission-box { margin: 6px 0 18px; padding: 16px 18px; border: 1px solid var(--n200); border-radius: var(--r-md); background: var(--n50); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .permission-box b { display: block; margin-bottom: 5px; font-size: 14px; }
+    .permission-box p { margin: 0; color: var(--n400); font-size: 12px; line-height: 1.65; }
+    .switch { position: relative; width: 44px; height: 24px; flex: none; }
+    .switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch i { display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: var(--n300); transition: .2s; cursor: pointer; }
+    .switch i::after { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: var(--n0); box-shadow: 0 1px 3px rgba(15,23,42,.25); transition: .2s; }
+    .switch input:checked + i { background: var(--brand); }
+    .switch input:checked + i::after { transform: translateX(20px); }
+    .switch input:disabled + i { opacity: .55; cursor: not-allowed; }
+    .role-badges { display: flex; align-items: center; gap: 6px; }
+    .system-admin-note { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--brand); font-size: 12px; }
 
     /* Admin dashboard */
     .welcome { background: var(--g-brand); color: #fff; border-radius: var(--r-md); padding: 28px 30px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -621,7 +673,6 @@
     .search-box .search:focus { border-color: var(--brand); }
     .pick-bar .search-box { width: 280px; }
     .assign-list .pager { justify-content: space-between; }
-    .pick-bar .count { margin-left: auto; font-size: 13px; color: var(--n400); }
     .pick-bar .count b { color: var(--brand); font-size: 15px; }
     .pick-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
     .pick-card { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; background: var(--n0); cursor: pointer; position: relative; transition: all .18s; }
@@ -633,6 +684,33 @@
     .pick-tick { position: absolute; right: 12px; top: 12px; width: 18px; height: 18px; border: 1px solid var(--n300); border-radius: 50%; display: grid; place-items: center; color: transparent; }
     .pick-card.on .pick-tick { background: var(--brand); border-color: var(--brand); color: var(--n0); }
     .empty-tip { text-align: center; padding: 44px; color: var(--n400); font-size: 14px; }
+    .pick-layout { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 20px; align-items: start; }
+    .pick-card .pc-main { display: block; cursor: pointer; }
+    .pick-card .kp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 56px; overflow: hidden; }
+    .pick-card .kp-tags.open { max-height: none; }
+    .pick-card .kp-tags em { font-style: normal; font-size: 12px; color: var(--n500); background: var(--n50); border: 1px solid var(--n100); border-radius: var(--r-sm); padding: 3px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pick-card.on .kp-tags em { background: var(--n0); border-color: #c7dcff; }
+    .kp-more { border: 1px dashed var(--n300); background: none; border-radius: var(--r-sm); padding: 3px 8px; font-size: 12px; color: var(--brand); cursor: pointer; }
+    .picked-panel { position: sticky; top: 16px; background: var(--n0); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+    .pp-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+    .pp-head button { border: 0; background: none; color: var(--brand); font-size: 12px; cursor: pointer; }
+    .pp-body { max-height: 420px; overflow: auto; }
+    .pp-row { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--n100); }
+    .pp-row div { flex: 1; min-width: 0; }
+    .pp-row b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+    .pp-row small { color: var(--n400); font-size: 12px; }
+    .pp-row .x { border: 0; background: none; color: var(--n300); font-size: 17px; cursor: pointer; }
+    .pp-row .x:hover { color: var(--danger); }
+    .pp-note { margin: 0; padding: 12px 16px; font-size: 12px; color: var(--n400); line-height: 1.6; border-top: 1px solid var(--n100); }
+    @media (max-width: 1100px) { .pick-layout { grid-template-columns: 1fr; } .picked-panel { position: static; } }
+    .wide-table { overflow: auto; }
+    .wide-table table { min-width: 100%; }
+    .wide-table th, .wide-table td { white-space: nowrap; }
+    .wide-table .sk-col { min-width: 96px; }
+    .wide-table .sticky-c { position: sticky; left: 0; z-index: 2; background: var(--n0); }
+    .wide-table thead .sticky-c { background: var(--n50); }
+    .wide-table tbody tr:hover .sticky-c { background: var(--n50); }
+    .wide-table .sticky-c::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--n200); }
 
     /* Step 3 assign */
     .assign-layout { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: start; }
@@ -685,10 +763,10 @@
     .sub-tabs { display: flex; gap: 4px; background: var(--n100); padding: 4px; border-radius: var(--r-sm); }
     .sub-tabs button { border: 0; background: none; padding: 7px 18px; border-radius: var(--r-sm); font-size: 13px; color: var(--n500); cursor: pointer; transition: all .18s; }
     .sub-tabs button.active { background: var(--n0); color: var(--brand); font-weight: 600; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
-    /* 选技能步骤的岗位方向切换：复用 sub-tabs 分段控件，附技能数与已选数 */
+    /* 选技能步骤的技能分类切换：复用 sub-tabs 分段控件，附技能数与已选数 */
     .pick-tabs { width: max-content; max-width: 100%; flex-wrap: wrap; margin-bottom: 16px; }
     .pick-tabs button i { font-style: normal; margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--brand); background: var(--brand-soft); border-radius: var(--r-pill); padding: 2px 7px; }
-    /* 搜索期间方向 tab 不参与筛选，弱化但仍可点击（点击即退出搜索） */
+    /* 搜索期间分类 tab 不参与筛选，弱化但仍可点击（点击即退出搜索） */
     .pick-tabs.muted { opacity: .55; }
     .pick-hint { margin: 0 0 14px; font-size: 12.5px; color: var(--n400); }
     .sc-cell b { font-size: 14px; font-weight: 700; color: var(--brand); }
@@ -696,6 +774,33 @@
     .sc-cell.strong b { color: var(--n900); }
     tfoot td { background: var(--n50); border-top: 1px solid var(--line); font-size: 13px; }
     .detail-note { margin: 0; padding: 16px 20px; font-size: 12px; line-height: 1.7; color: var(--n400); border-top: 1px solid var(--n100); }
+    .anomaly-link { border: 0; padding: 0; background: none; color: var(--danger); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .anomaly-zero { color: var(--n300); }
+    .anomaly-profile { display: flex; align-items: center; gap: 12px; }
+    .anomaly-profile .avatar { width: 42px; height: 42px; }
+    .anomaly-profile b, .anomaly-profile span { display: block; }
+    .anomaly-profile span { margin-top: 4px; color: var(--n400); font-size: 12px; }
+    .anomaly-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .anomaly-tools .select { width: 180px; }
+    .evidence-group { margin-bottom: 18px; background: var(--n0); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+    .evidence-group-head { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--n100); }
+    .evidence-group-head h3 { margin: 0; font-size: 16px; }
+    .evidence-list { padding: 4px 20px; }
+    .evidence-row { display: grid; grid-template-columns: 180px minmax(0,1fr) 150px; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--n100); }
+    .evidence-row:last-child { border-bottom: 0; }
+    .evidence-thumb { height: 104px; border: 0; border-radius: var(--r-sm); overflow: hidden; position: relative; cursor: zoom-in; background: #e8eef8; box-shadow: inset 0 0 0 1px rgba(15,23,42,.08); }
+    .evidence-thumb.screen::before { content: ''; position: absolute; inset: 15px 13px 12px; border-radius: 5px; background: linear-gradient(#1e293b 0 16px,#f8fafc 16px); box-shadow: 0 4px 12px rgba(15,23,42,.2); }
+    .evidence-thumb.screen::after { content: '检测到页面切换'; position: absolute; left: 31px; right: 31px; top: 49px; padding: 7px 2px; border-radius: 4px; background: #fee2e2; color: #b91c1c; font-size: 10px; text-align: center; }
+    .evidence-thumb.camera { background: linear-gradient(145deg,#172033,#334155); }
+    .evidence-thumb.camera::before { content: ''; position: absolute; width: 30px; height: 30px; border-radius: 50%; left: 50%; top: 20px; transform: translateX(-50%); background: #64748b; box-shadow: 0 35px 0 16px #64748b; }
+    .evidence-thumb.camera::after { content: '摄像头画面'; position: absolute; left: 9px; bottom: 8px; color: #cbd5e1; font-size: 10px; }
+    .evidence-main h4 { margin: 0 0 7px; font-size: 14px; }
+    .evidence-main p { margin: 0 0 8px; color: var(--n500); font-size: 13px; line-height: 1.65; }
+    .evidence-main span { color: var(--n400); font-size: 12px; }
+    .evidence-time { text-align: right; }
+    .evidence-time b { display: block; font-size: 13px; }
+    .evidence-time span { display: block; margin-top: 6px; color: var(--n400); font-size: 11px; }
+    .evidence-large { height: 360px; border-radius: var(--r-md); }
 
     /* 测评列表顶部筛选：主操作在左，筛选条件靠右 */
     .filter-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -733,9 +838,31 @@
     .close { border: 0; background: #eff3f6; border-radius: 50%; width: 30px; height: 30px; }
     .modal-body { padding: 24px; }
     .modal-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; background: white; border-top: 1px solid var(--line); }
+    .trial-intro { margin: 0 0 22px; color: var(--n500); font-size: 14px; line-height: 1.7; }
+    .trial-privacy { margin: 16px 0 0; color: var(--n400); font-size: 12px; line-height: 1.6; }
+    .input.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,.09); }
+    .field-error { min-height: 18px; margin-top: 5px; color: var(--danger); font-size: 12px; }
+    .password-alert { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 22px; padding: 12px 14px; border: 1px solid #fde68a; border-radius: var(--r-sm); background: #fffbeb; color: #854d0e; font-size: 13px; line-height: 1.65; }
+    .password-alert b { flex: 0 0 auto; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #facc15; color: white; }
+    .password-user { margin: 0 0 20px; color: var(--n600); font-size: 14px; }
+    .password-current-field { margin-bottom: 18px; }
+    .password-new-field { margin-bottom: 0; }
+    .password-rules { margin: 0 0 16px; padding-left: 20px; color: var(--n400); font-size: 12px; line-height: 1.75; }
+    .password-rules li.ok { color: var(--success); }
     .dropzone { border: 1px dashed #9cb3c3; background: #f7fafc; padding: 38px 20px; text-align: center; border-radius: var(--r-md); }
     .dropzone b { display: block; margin-bottom: 8px; }
     .dropzone p { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
+    .import-steps { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .import-steps span { flex: 1; text-align: center; padding: 8px; border-radius: var(--r-sm); background: var(--n100); color: var(--n400); font-size: 12px; }
+    .import-steps span.on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+    .import-errors { border: 1px solid #fecaca; background: #fff7f7; border-radius: var(--r-md); overflow: hidden; }
+    .import-errors h4 { margin: 0; padding: 13px 16px; color: #b91c1c; border-bottom: 1px solid #fecaca; font-size: 14px; }
+    .import-errors div { display: grid; grid-template-columns: 74px 60px 90px 1fr; gap: 10px; padding: 11px 16px; font-size: 12px; border-bottom: 1px solid #fee2e2; }
+    .import-errors div:last-child { border-bottom: 0; }
+    .import-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .import-preview > div { padding: 15px; background: var(--n50); border: 1px solid var(--n100); border-radius: var(--r-sm); }
+    .import-preview span { display: block; color: var(--n400); font-size: 12px; margin-bottom: 7px; }
+    .import-preview b { font-size: 15px; }
     .import-note { margin-top: 14px; background: #fff8eb; color: #8b612f; padding: 12px; border-radius: var(--r-sm); font-size: 12px; }
 
     /* Student portal */
@@ -763,21 +890,13 @@
     .stu-logout:hover { color: var(--danger); }
     .stu-wrap { max-width: 1160px; margin: 0 auto; padding: 28px 24px 64px; }
 
-    /* 学员端双栏栅格：主内容 + 侧列（侧列吸顶，保证"下一步"始终可见） */
+    /* 考生端双栏栅格：主内容 + 侧列（侧列吸顶，保证"下一步"始终可见） */
     .stu-split { display: grid; gap: 20px; align-items: start; }
-    .stu-split.s38 { grid-template-columns: 38fr 62fr; }
-    .stu-split.s68 { grid-template-columns: 68fr 32fr; }
     .stu-split.s32 { grid-template-columns: 32fr 68fr; }
-    .stu-split.s50 { grid-template-columns: 1fr 1fr; }
     .sticky-col { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 16px; }
-    .col-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
-    /* 6 级量表刻度条：结果页与报告页共用 */
-    .lv-scale { display: flex; gap: 4px; margin-top: 20px; }
-    .lv-scale em { flex: 1; font-style: normal; text-align: center; font-size: 11px; color: var(--n400); }
-    .lv-scale em i { display: block; height: 6px; border-radius: var(--r-pill); background: var(--n100); margin-bottom: 6px; }
-    .lv-scale em.on i { background: var(--g-bar); }
-    .lv-scale em.on { color: var(--brand); font-weight: 700; }
+    .stu-tabs { width: fit-content; margin-bottom: 16px; }
+    .stu-tabs button i { font-style: normal; font-size: 12px; margin-left: 4px; opacity: .75; }
+    .sr-done-tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--ok); background: var(--ok-soft); padding: 8px 14px; border-radius: var(--r-pill); white-space: nowrap; }
 
     .stu-banner {
       background: var(--g-brand);
@@ -797,6 +916,12 @@
     .stu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
     .stu-head h3 { margin: 0; font-size: var(--fs-h3); font-weight: 600; }
     .stu-head span { font-size: 13px; color: var(--n400); }
+    .task-group { margin-top: 24px; }
+    .task-group + .task-group { margin-top: 34px; }
+    .task-group-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .task-group-head h3 { margin: 0; font-size: 19px; }
+    .task-source { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--r-pill); background: var(--n100); color: var(--n500); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .task-source.is-public { background: var(--brand-soft); color: var(--brand); }
 
     .task-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
     .task-card { background: var(--n0); border: 1px solid var(--n200); border-radius: var(--r-md); padding: 24px; transition: all .2s; cursor: pointer; display: flex; flex-direction: column; }
@@ -820,30 +945,6 @@
     .bar-track { height: 6px; background: var(--n100); border-radius: var(--r-pill); overflow: hidden; }
     .bar-track i { display: block; height: 100%; background: var(--g-bar); border-radius: inherit; transition: width .4s ease; }
     .bar-track.full i { background: var(--ok); }
-    .rep-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-    .rep-table th { text-align: left; font-weight: 500; color: var(--n400); font-size: 12px; padding: 0 12px 10px 0; border-bottom: 1px solid var(--n100); }
-    .rep-table td { padding: 13px 12px 13px 0; border-bottom: 1px solid var(--n100); color: var(--n600); }
-    .rep-table tr:last-child td { border-bottom: 0; padding-bottom: 0; }
-    .rep-table th:last-child, .rep-table td:last-child { padding-right: 0; }
-    .rep-table .ta-r { text-align: right; }
-    .rep-table td b { font-weight: 600; color: var(--n800); }
-    .rep-table td strong { font-size: 17px; font-weight: 700; color: var(--brand); }
-    .rep-table td small { color: var(--n400); font-size: 12px; }
-    .lv-tag { display: inline-block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--brand); background: var(--brand-soft); border-radius: var(--r-pill); padding: 3px 10px; }
-    .dir-list { display: grid; gap: 18px; }
-    .dir-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 9px; }
-    .dir-head b { font-size: 14px; font-weight: 600; }
-    .dir-head span { font-size: 12px; color: var(--n400); }
-    .dir-head i { font-style: normal; font-weight: 700; color: var(--brand); }
-    .dir .bar-track { height: 8px; }
-    .dir-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--n400); }
-    .dir-gap em { font-style: normal; color: var(--n600); background: var(--n50); border: 1px solid var(--n100); border-radius: var(--r-sm); padding: 3px 9px; }
-    .dir-gap.done { color: var(--ok); }
-    .dir-gap.done svg { color: var(--ok); }
-    .score-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .score-mini { border: 1px solid var(--n100); background: var(--n50); border-radius: var(--r-md); padding: 12px 18px; min-width: 96px; }
-    .score-mini b { display: block; font-size: 24px; font-weight: 700; color: var(--brand); line-height: 1; }
-    .score-mini span { display: block; font-size: 12px; color: var(--n400); margin-top: 6px; }
 
     /* 返回上一级：全站唯一组件 */
     .crumb { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--n500); font-size: var(--fs-body); cursor: pointer; padding: 0; margin-bottom: 20px; transition: color .18s; }
@@ -876,14 +977,12 @@
     .sr-meta { display: flex; gap: 16px; font-size: 13px; color: var(--n400); flex-wrap: wrap; }
     .sr-meta em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; }
     .sr-meta svg { width: 14px; height: 14px; }
-    .sr-score { text-align: right; min-width: 90px; }
-    .sr-score b { font-size: 26px; font-weight: 700; color: var(--brand); }
-    .sr-score b small { font-size: 13px; color: var(--n300); font-weight: 500; }
-    .sr-score em { display: block; font-style: normal; font-size: 12px; color: var(--ok); margin-top: 2px; }
+    .sr-score { text-align: right; min-width: 104px; }
+    .sr-score b { font-size: 34px; line-height: 1; font-weight: 800; color: var(--brand); letter-spacing: -.03em; }
+    .sr-score b small { font-size: 13px; color: var(--n300); font-weight: 500; letter-spacing: 0; }
+    .sr-score em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--ok); margin-top: 5px; }
     .sr-wait { font-size: 13px; color: var(--n300); }
     .report-cta { background: var(--n0); border: 1px dashed var(--n300); border-radius: var(--r-md); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .sticky-col .report-cta { flex-direction: column; align-items: stretch; text-align: left; }
-    .sticky-col .report-cta .btn { justify-content: center; }
     .report-cta b { display: block; font-size: 16px; margin-bottom: 6px; }
     .report-cta p { margin: 0; font-size: 13px; color: var(--n400); }
 
@@ -908,49 +1007,6 @@
     .check-foot .btn { width: 260px; height: 50px; font-size: 16px; font-weight: 600; }
 
     /* Skill result & report */
-    .result-wrap { min-width: 0; }
-    .result-hero { background: var(--n0); border: 1px solid var(--n200); border-radius: var(--r-lg); padding: 28px; }
-    .result-hero.wide { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; padding: 28px 32px; }
-    .rh-main { flex: 1; min-width: 280px; }
-    .rh-side { width: 300px; flex: none; }
-    /* 量表紧贴分数，作为分数的刻度说明；与下方提交信息留出间距 */
-    .result-hero.wide .lv-scale { margin: 18px 0 16px; max-width: 460px; }
-    .result-hero .tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--ok); background: var(--ok-soft); padding: 6px 14px; border-radius: var(--r-pill); margin-bottom: 18px; }
-    .big-score { font-size: 60px; font-weight: 800; color: var(--brand); line-height: 1; letter-spacing: -.03em; }
-    .big-score small { font-size: 22px; color: var(--n300); font-weight: 600; }
-    .result-hero h2 { margin: 14px 0 6px; font-size: 20px; font-weight: 700; }
-    .result-hero > p { margin: 0; color: var(--n400); font-size: var(--fs-sm); line-height: 1.7; }
-    .result-actions { display: flex; flex-direction: column; gap: 10px; }
-    .result-actions .btn { justify-content: center; }
-    .act-note { text-align: center; font-size: var(--fs-xs); color: var(--n400); }
-    .report-grid { display: grid; gap: 16px; }
-    .rep-card { background: var(--n0); border: 1px solid var(--n200); border-radius: var(--r-lg); padding: 22px 24px; }
-    .rep-card > h3 { margin: 0 0 18px; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
-    .rep-card > h3 svg { color: var(--brand); }
-    .rep-hero { background: var(--g-deep); color: #fff; border: 0; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-    .rep-hero h2 { margin: 0 0 8px; font-size: 23px; font-weight: 700; }
-    .rep-hero > p { margin: 0; color: var(--n400); font-size: 14px; }
-    .rep-level { display: flex; flex-direction: column; gap: 5px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-md); padding: 14px 18px; max-width: 420px; flex: none; }
-    .rep-level b { font-size: 18px; }
-    .rep-level span { font-size: var(--fs-xs); color: #c7d9fb; line-height: 1.65; }
-    .rep-level-note { margin-top: 3px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); color: #9db6e0 !important; }
-    .chart { display: grid; gap: 18px; }
-    .chart-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; align-items: baseline; }
-    .chart-row > span { grid-column: 1; font-size: var(--fs-body); font-weight: 500; color: var(--n700); }
-    .chart-bar { grid-column: 1 / -1; grid-row: 2; height: 12px; background: var(--n100); border-radius: var(--r-pill); overflow: hidden; }
-    .chart-bar i { display: block; height: 100%; border-radius: inherit; background: var(--g-bar); transition: width .5s ease; }
-    .chart-val { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; font-size: var(--fs-sm); color: var(--n400); }
-    .chart-val b { font-size: 20px; font-weight: 700; color: var(--brand); margin-right: 5px; }
-    .insight { display: grid; gap: 12px; }
-    .insight > div { border: 1px solid var(--n100); border-radius: var(--r-md); padding: 16px 18px; }
-    .insight span { display: block; font-size: 12px; color: var(--n400); margin-bottom: 8px; }
-    .insight b { display: block; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
-    .insight p { margin: 0; font-size: 13px; color: var(--n500); line-height: 1.7; }
-    .insight .good b { color: var(--ok); }
-    .insight .weak b { color: #d97706; }
-    .report-note { margin: 4px 0 0; font-size: 12px; color: var(--n400); line-height: 1.7; }
-    .rep-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .rep-actions .btn { flex: 1; min-width: 200px; justify-content: center; }
 
     /* Capability profile */
     .prof-summary { background: var(--n0); border: 1px solid var(--n200); border-radius: var(--r-md); display: grid; grid-template-columns: repeat(4,1fr); overflow: hidden; margin-bottom: 24px; }
@@ -974,6 +1030,21 @@
     .pc-score em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: #059669; background: #ecfdf5; padding: 4px 10px; border-radius: var(--r-pill); }
     .pc-meta { margin-top: 12px; font-size: 12px; color: var(--n400); line-height: 1.7; display: flex; flex-wrap: wrap; gap: 4px 14px; }
     .pc-best { color: #d97706; }
+    .history-toggle { width: 100%; margin-top: 14px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--n100); background: none; color: var(--brand); font-size: 12px; text-align: left; cursor: pointer; }
+    .history-list { margin-top: 10px; border-top: 1px solid var(--n100); }
+    .history-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 14px; padding: 11px 0; border-bottom: 1px solid var(--n100); }
+    .history-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .history-row b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .history-row strong { color: var(--brand); font-size: 16px; }
+    .history-row span { grid-column: 1 / -1; color: var(--n400); font-size: 11px; }
+    .attempt-panel { margin-top: 18px; background: var(--n0); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+    .attempt-panel h3 { margin: 0; padding: 15px 18px; font-size: 15px; border-bottom: 1px solid var(--n100); }
+    .attempt-row { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--n100); }
+    .attempt-row:last-child { border-bottom: 0; }
+    .attempt-row time { color: var(--n400); font-size: 12px; }
+    .attempt-scores { display: flex; gap: 12px; flex-wrap: wrap; }
+    .attempt-scores span { font-size: 12px; color: var(--n500); }
+    .attempt-scores b { color: var(--brand); font-size: 14px; }
 
     /* Exam */
     .exam-page { min-height: 100vh; background: #f6f8fb; }
@@ -1018,14 +1089,16 @@
       .topbar { display: flex; justify-content: space-between; }
       .nav a { display: none; }
       .hero { grid-template-columns: 1fr; padding-top: 60px; }
-      .matrix-card { transform: none; }
-      .feature-grid, .steps { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
       .login-page { grid-template-columns: 1fr; }
       .login-aside { display: none; }
       .shell { grid-template-columns: 76px 1fr; }
       .sidebar { padding: 20px 10px; }
-      .sidebar .brand > div, .side-nav button span:not(.nav-icon) { display: none; }
-      .sidebar .brand { padding-left: 8px; }
+      .side-nav button span:not(.nav-icon) { display: none; }
+      .tenant { justify-content: center; padding: 8px; gap: 0; }
+      .tenant > div { display: none; }
+      .side-powered { padding: 12px 0 2px; text-align: center; font-size: 0; }
+      .side-powered b { font-size: 9px; }
       .side-nav button { justify-content: center; }
       .stats { grid-template-columns: 1fr 1fr; }
       .fm-grid { grid-template-columns: 1fr; column-gap: 0; }
@@ -1037,40 +1110,96 @@
       .skill-row { grid-template-columns: 40px 1fr; row-gap: 14px; }
       .sr-score { grid-column: 1 / -1; text-align: left; }
       .skill-row .btn { grid-column: 1 / -1; }
-      .insight { grid-template-columns: 1fr; }
       .prof-grid { grid-template-columns: 1fr 1fr; }
-      .stu-split.s38, .stu-split.s68, .stu-split.s50 { grid-template-columns: 1fr; }
+      .stu-split { grid-template-columns: 1fr; }
       .sticky-col { position: static; }
       .task-list { grid-template-columns: 1fr; }
-      .rh-side { width: 100%; }
       .prof-summary { grid-template-columns: 1fr 1fr; }
       .task-list { grid-template-columns: 1fr 1fr; }
       .people-layout { grid-template-columns: 1fr; }
       .exam-layout { grid-template-columns: 1fr; }
       .cam-pip { width: 132px; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .attempt-row { grid-template-columns: 1fr; }
+      .evidence-row { grid-template-columns: 150px minmax(0,1fr); }
+      .evidence-time { grid-column: 2; text-align: left; }
+    }
+    /* ===== H5：官网移动端适配 + 非首页的电脑访问提示 ===== */
+    .mobile-gate { display: none; }
+    @media (max-width: 820px) {
+      .mobile-gate {
+        display: grid; place-items: center; position: fixed; inset: 0; z-index: 999;
+        background: var(--n900); padding: 24px;
+      }
+      .mg-card { max-width: 340px; text-align: center; color: var(--n0); }
+      .mg-card b { display: block; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+      .mg-card p { margin: 0 0 24px; font-size: 14px; line-height: 1.8; color: var(--n300); }
+    }
+    @media (max-width: 640px) {
+      .public .topbar { padding: 0 16px; }
+      .public .topbar .nav { display: none; }
+      .public .topbar .brand small { display: none; }
+      .public .topbar .actions [data-page="login"] { display: none; }
+      .public .hero { padding: 56px 20px 84px; }
+      .public .hero h1 { font-size: 30px; }
+      .public .hero-lead { font-size: 15px; margin-bottom: 26px; }
+      .public .hero-actions .btn { width: 100%; justify-content: center; }
+      .public .metrics-inner { grid-template-columns: 1fr; gap: 12px; }
+      .public .metrics-band { background: linear-gradient(to bottom, var(--n900) 0 18%, var(--n50) 18% 100%); }
+      .public .metric-card { padding: 18px; }
+      .public .metric-card b { font-size: 22px; }
+      .public .section { padding: 56px 20px; }
+      .public .section-head { margin-bottom: 36px; }
+      .public .section-head h2 { font-size: 24px; }
+      .public .section-head p { font-size: 14px; }
+      .public .site-tabs button { padding: 0 13px; font-size: 13px; }
+      .public-assess-hero { padding: 54px 20px; }
+      .public-assess-hero h1 { font-size: 29px; }
+      .public-assess-wrap { padding: 40px 16px 56px; }
+      .public-assess-grid { grid-template-columns: 1fr; }
+      .public-assess-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .public .scene { padding: 24px 20px; }
+      .public .scene h3 { font-size: 18px; }
+      .public .irt-flow { flex-direction: column; gap: 12px; }
+      .public .irt-step { min-width: 0; }
+      .public .split { gap: 28px; }
+      .public .split-copy h2 { font-size: 24px; }
+      .public .split-list { grid-template-columns: 1fr; }
+      .public .steps { grid-template-columns: 1fr; gap: 14px; }
+      .public .step { padding: 22px 20px; }
+      .public .skills-grid { grid-template-columns: 1fr; gap: 14px; }
+      .public .skill-tabs { gap: 8px; margin-bottom: 24px; }
+      .public .skill-tabs button { padding: 7px 14px; font-size: 13px; }
+      .public .faq { padding: 20px; }
+      .public .cta { padding: 56px 20px; }
+      .public .cta h2 { font-size: 24px; }
+      .public .cta-actions .btn { width: 100%; justify-content: center; }
+      .public footer { flex-direction: column; gap: 14px; text-align: center; padding: 32px 20px; }
+      .shot-body { min-height: 190px; }
     }
     @media (max-width: 600px) {
       .topbar { padding: 0 16px; }
       .hero { padding: 48px 20px 60px; }
       .hero h1 { font-size: 43px; }
       .hero-lead { font-size: 16px; }
-      .proof { gap: 16px; flex-wrap: wrap; }
       .section { padding: 60px 20px; }
       .section-head { display: block; }
       .section-head p { margin-top: 14px; }
-      .feature-grid, .steps { grid-template-columns: 1fr; }
-      .skill-radar { grid-template-columns: repeat(2,1fr); }
+      .steps { grid-template-columns: 1fr; }
       .login-main { padding: 24px; }
       .stu-wrap { padding: 24px 16px 56px; }
       .check-card { padding: 28px 20px; }
       .check-item, .check-rule { grid-template-columns: 1fr; }
       .check-foot .btn { width: 100%; }
       .task-foot { flex-direction: column; align-items: stretch; gap: 16px; }
-      .chart-row { grid-template-columns: 96px 1fr 44px; }
       .detail-metrics { grid-template-columns: 1fr; }
       .metric { border-right: 0; border-bottom: 1px solid var(--n100); }
       .prof-grid { grid-template-columns: 1fr; }
       .task-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      .public .topbar .brand > div { display: none; }
+      .public .topbar .btn { padding: 0 11px; }
     }
   </style>
 </head>
@@ -1096,16 +1225,20 @@
       { id:'visual_basic', name:'视觉设计基础', category:'视觉设计', intro:'色彩、排版、构图与设计心理学' }
     ];
 
-    const ROOT_DEPT = '计算机学院';
+    // 当前租户（企业）名；部门树根节点直接引用它
+    const TENANT = '星辰科技有限公司';
+    // 上传企业 Logo 后填写图片地址；为空时自动显示企业名称首字
+    const TENANT_LOGO = '';
+    const ROOT_DEPT = TENANT;
     let departments = [
-      { id:'d1', name:'计算机 2301' },
-      { id:'d2', name:'软件工程 2302' },
-      { id:'d3', name:'数据科学 2301' },
-      { id:'d4', name:'人工智能 2301' },
-      { id:'d5', name:'数字媒体 2302' }
+      { id:'d1', name:'技术一部' },
+      { id:'d2', name:'技术二部' },
+      { id:'d3', name:'产品部' },
+      { id:'d4', name:'算法部' },
+      { id:'d5', name:'设计部' }
     ];
 
-    // 演示学员名单：姓名 / 拼音（账号邮箱用） / 所属部门
+    // 演示考生名单：姓名 / 拼音（邮箱用） / 所属部门
     const STU_SEED = [
       ['林晓宇','linxy','d1'],['周嘉宁','zhoujn','d1'],['苏牧云','sumy','d1'],['吴俊哲','wujz','d1'],['何雨桐','heyt','d1'],['郑霖','zhengl','d1'],
       ['沈思远','shensy','d2'],['许安然','xuar','d2'],['孟繁星','mengfx','d2'],['白宇轩','baiyx','d2'],['冯语彤','fengyt','d2'],['蒋沐辰','jiangmc','d2'],['邵知行','shaozx','d2'],
@@ -1113,21 +1246,32 @@
       ['罗嘉树','luojs','d4'],['薛清和','xueqh','d4'],['尹亦然','yinyr','d4'],['崔宛之','cuiwz','d4'],['段承宇','duancy','d4'],['贺灵均','helj','d4'],['武辰逸','wucy','d4'],
       ['卢晚舟','luwz','d5'],['桑砚青','sangyq','d5'],['廖若薇','liaorw','d5'],['翁予安','wengya','d5']
     ];
-    const DEPT_YEAR = { d1:'202301', d2:'202302', d3:'202303', d4:'202304', d5:'202305' };
     let candidates = STU_SEED.map(([name, py, deptId], i) => ({
       id: 's' + (i + 1),
       name,
-      account: DEPT_YEAR[deptId] + String(i + 1).padStart(4, '0'),
+      // 学号/工号非必填，末尾几条留空用于演示
+      account: i >= STU_SEED.length - 3 ? '' : 'E' + String(1001 + i),
       deptId,
       phone: '138' + String(10240001 + i),
-      email: py + '@stu.edu.cn',
-      status: '正常'
+      email: py + '@example.com',
+      status: '正常',
+      // system=系统管理员（仅运营后台配置）；admin=普通管理员；none=普通考生
+      adminRole: i === 0 ? 'system' : i === 1 ? 'admin' : 'none',
+      rights: { ordinary:'active' }
     }));
 
     const defaultConfig = () => ({
-      start:'', end:'', device:'both', reportPublic:'yes', reportContent:'level', resultPublic:'yes', resultContent:'level',
-      skillScorePublic:'no', switchRule:false, switchSeconds:1, switchTimes:3, retake:'', camera:'off', phoneMonitor:false
+      start:'', end:'', resultPublic:'yes',
+      switchRule:false, switchSeconds:1, switchTimes:3, camera:'off'
     });
+
+    // 对外展示 100 分；能力等级始终按原 300 分算法计算，二者不可互相反推
+    const RAW_LEVELS = [
+      { min:270, name:'专家' }, { min:240, name:'精通' }, { min:210, name:'掌握' },
+      { min:180, name:'熟悉' }, { min:120, name:'了解' }, { min:0, name:'初学' }
+    ];
+    const levelFromRaw = raw => RAW_LEVELS.find(l => raw >= l.min).name;
+    const makeScore = raw => ({ rawScore:raw, score:Math.round(raw / 3), level:levelFromRaw(raw) });
 
     // 确定性伪随机，保证每次刷新演示数据一致
     const seedRand = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; };
@@ -1136,13 +1280,13 @@
     // 提交时间不可能晚于今天
     const clampDay = iso => iso > TODAY ? TODAY : iso;
 
-    // fill = 全部技能已完成的学员比例，用于制造不同的完成进度
+    // fill = 全部技能已完成的考生比例，用于制造不同的完成进度
     const ASSESS_SEED = [
-      { id:'a1', name:'2026 届后端能力摸底', skillIds:['java','spring','mysql'], deptIds:['d1','d2'], created:'2026-07-24', start:'2026-07-28', end:'2026-08-10', fill:0.62, camera:'on' },
+      { id:'a1', name:'后端能力摸底', skillIds:['java','spring','mysql'], deptIds:['d1','d2'], created:'2026-07-24', start:'2026-07-28', end:'2026-08-10', fill:0.62, camera:'on' },
       { id:'a2', name:'产品经理基础测评', skillIds:['req_analysis','prod_design','prd'], deptIds:['d1','d3'], created:'2026-07-15', start:'2026-07-20', end:'2026-07-31', fill:1 },
       { id:'a3', name:'前端工程基础测评', skillIds:['html_css','js','react','vue'], deptIds:['d1'], created:'2026-07-29', start:'2026-08-01', end:'2026-08-15', fill:0.4 },
-      { id:'a4', name:'算法与数据结构专项测评', skillIds:['algorithm','java'], deptIds:['d4'], created:'2026-07-30', start:'2026-08-02', end:'2026-08-06', fill:0.3 },
-      { id:'a5', name:'数字媒体视觉能力测评', skillIds:['figma','ps_ai','visual_basic'], deptIds:['d5'], created:'2026-08-01', start:'2026-08-03', end:'2026-08-07', fill:0.5 },
+      { id:'a4', name:'算法与数据结构专项测评', skillIds:['algorithm','java'], deptIds:['d4'], created:'2026-07-30', start:'2026-08-02', end:'2026-08-06', fill:0.3, resultPublic:'no' },
+      { id:'a5', name:'视觉设计能力测评', skillIds:['figma','ps_ai','visual_basic'], deptIds:['d5'], created:'2026-08-01', start:'2026-08-03', end:'2026-08-07', fill:0.5 },
       { id:'a6', name:'产品规划能力测评', skillIds:['prod_plan','prd','req_analysis'], deptIds:['d3'], created:'2026-07-06', start:'2026-07-10', end:'2026-07-25', fill:1 }
     ];
 
@@ -1155,8 +1299,9 @@
         const skillScores = {};
         seed.skillIds.slice(0, doneCount).forEach(sid => {
           const k = cid + sid;
+          const rawScore = 150 + Math.round(seedRand(k) * 140);
           skillScores[sid] = {
-            score: 150 + Math.round(seedRand(k) * 140),
+            ...makeScore(rawScore),
             at: `${clampDay(addDays(seed.start, 1 + Math.floor(seedRand(k + 'd') * 6)))} ${String(9 + Math.floor(seedRand(k + 'h') * 9)).padStart(2,'0')}:${String(Math.floor(seedRand(k + 'm') * 60)).padStart(2,'0')}`,
             questions: 20 + Math.floor(seedRand(k + 'q') * 11)
           };
@@ -1165,11 +1310,23 @@
       });
       return {
         id: seed.id, name: seed.name, createdAt: seed.created, skillIds: [...seed.skillIds], candidateIds, progress,
-        config: { ...defaultConfig(), start: seed.start, end: seed.end, camera: seed.camera || 'off' },
+        config: { ...defaultConfig(), start: seed.start, end: seed.end, camera: seed.camera || 'off', resultPublic:seed.resultPublic || 'yes' },
         status: seed.end < TODAY ? '已完成' : '进行中'
       };
     }
     let assessments = ASSESS_SEED.map(buildAssessment);
+
+    // 防作弊异常演示数据：事件仅表示系统检测到风险，不直接判定考生作弊
+    let anomalyEvents = [
+      { id:'e1', assessId:'a1', candidateId:'s1', skillId:'java', type:'切屏异常', evidence:'screen', at:'2026-08-02 10:18:32', question:8, desc:'离开测评页面 7 秒后返回' },
+      { id:'e2', assessId:'a1', candidateId:'s1', skillId:'java', type:'摄像头异常', evidence:'camera', at:'2026-08-02 10:26:41', question:14, desc:'连续 12 秒未检测到考生面部' },
+      { id:'e3', assessId:'a1', candidateId:'s1', skillId:'java', type:'切屏异常', evidence:'screen', at:'2026-08-02 10:31:05', question:19, desc:'切换到其他应用 4 秒后返回' },
+      { id:'e4', assessId:'a1', candidateId:'s2', skillId:'spring', type:'摄像头异常', evidence:'camera', at:'2026-08-02 10:42:16', question:11, desc:'画面中检测到第二人短暂出现' },
+      { id:'e5', assessId:'a1', candidateId:'s5', skillId:'java', type:'切屏异常', evidence:'screen', at:'2026-08-03 14:09:22', question:6, desc:'离开测评页面 9 秒后返回' },
+      { id:'e6', assessId:'a1', candidateId:'s5', skillId:'spring', type:'摄像头异常', evidence:'camera', at:'2026-08-03 14:38:50', question:17, desc:'摄像头画面被遮挡 15 秒' },
+      { id:'e7', assessId:'a1', candidateId:'s6', skillId:'mysql', type:'切屏异常', evidence:'screen', at:'2026-08-03 15:18:03', question:13, desc:'切换到其他浏览器标签页 5 秒' },
+      { id:'e8', assessId:'a3', candidateId:'s1', skillId:'js', type:'切屏异常', evidence:'screen', at:'2026-08-04 09:36:44', question:10, desc:'离开测评页面 6 秒后返回' }
+    ];
 
     const svg = (path, size=16) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
     const ico = {
@@ -1208,7 +1365,7 @@
       flame: svg('<path d="M12 2s5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10 12c0-3 2-7 2-10z"></path>')
     };
 
-    // 每项技能内置固定知识树，知识点不可删减，保证跨学校、跨批次可比
+    // 每项技能内置固定知识树，知识点不可删减，保证跨组织、跨批次可比
     const knowledge = {
       html_css: ['HTML5 语义化','弹性盒布局','选择器与层叠','响应式适配'],
       js: ['语言核心','异步编程','DOM 与事件','模块与工程化'],
@@ -1227,50 +1384,97 @@
       visual_basic: ['色彩体系','版式与网格','构图法则','设计心理学']
     };
     const kpCount = id => (knowledge[id] || []).length;
+    // 官网技能卡展示的测评人次，按技能确定性生成
+    const measuredCount = id => 1200 + Math.round(seedRand(id + 'cnt') * 8600);
 
     let studentTasks = [
-      { id:'t1', name:'2026 届后端能力摸底', teacher:'计算机学院 · 王老师', assignedAt:'2026-07-28', deadline:'2026-08-10',
+      { id:'t1', name:'后端能力摸底', source:'assigned', resultPublic:'yes', assignedAt:'2026-07-28', deadline:'2026-08-10',
         skills:[
-          { skillId:'java', status:'done', score:246, questions:26, minutes:35, submittedAt:'2026-07-30 10:12' },
+          { skillId:'java', status:'done', ...makeScore(246), questions:26, minutes:35, submittedAt:'2026-07-30 10:12' },
           { skillId:'mysql', status:'todo', score:null, questions:24, minutes:30 },
           { skillId:'spring', status:'todo', score:null, questions:28, minutes:40 }
         ] },
-      { id:'t2', name:'产品经理基础测评', teacher:'经管学院 · 李老师', assignedAt:'2026-07-20', deadline:'2026-07-31',
+      { id:'t2', name:'产品经理基础测评', source:'assigned', resultPublic:'yes', assignedAt:'2026-07-20', deadline:'2026-07-31',
         skills:[
-          { skillId:'req_analysis', status:'done', score:273, questions:22, minutes:30, submittedAt:'2026-07-26 14:32' },
-          { skillId:'prod_design', status:'done', score:258, questions:25, minutes:30, submittedAt:'2026-07-26 15:20' },
-          { skillId:'prd', status:'done', score:267, questions:20, minutes:25, submittedAt:'2026-07-26 16:05' }
+          { skillId:'req_analysis', status:'done', ...makeScore(273), questions:22, minutes:30, submittedAt:'2026-07-26 14:32' },
+          { skillId:'prod_design', status:'done', ...makeScore(258), questions:25, minutes:30, submittedAt:'2026-07-26 15:20' },
+          { skillId:'prd', status:'done', ...makeScore(267), questions:20, minutes:25, submittedAt:'2026-07-26 16:05' }
         ] },
-      { id:'t3', name:'前端工程基础测评', teacher:'计算机学院 · 王老师', assignedAt:'2026-08-01', deadline:'2026-08-15',
+      { id:'t3', name:'前端工程基础测评', source:'assigned', resultPublic:'yes', assignedAt:'2026-08-01', deadline:'2026-08-15',
         skills:[
           { skillId:'js', status:'todo', score:null, questions:25, minutes:30 },
           { skillId:'react', status:'todo', score:null, questions:22, minutes:30 },
           { skillId:'vue', status:'todo', score:null, questions:24, minutes:30 }
+        ] },
+      { id:'t4', name:'算法能力专项测评', source:'assigned', resultPublic:'no', assignedAt:'2026-07-12', deadline:'2026-07-28',
+        skills:[
+          { skillId:'algorithm', status:'done', ...makeScore(252), questions:27, minutes:35, submittedAt:'2026-07-21 16:08' }
+        ] },
+      // 公开测评：平台内置，不由企业管理员指派，考生自主参加，无截止时间
+      { id:'p1', name:'Java 工程能力自测', intro:'检验 Java 语言基础、并发与 JVM 核心能力', source:'public', deadline:'', attempts:[],
+        skills:[
+          { skillId:'java', status:'todo', score:null, questions:26, minutes:35 },
+          { skillId:'algorithm', status:'todo', score:null, questions:25, minutes:35 }
+        ] },
+      { id:'p2', name:'前端基础能力自测', intro:'覆盖页面开发与 JavaScript 工程基础', source:'public', deadline:'',
+        attempts:[{ id:'p2-a1', completedAt:'2026-06-18 20:41', skills:[
+          { skillId:'html_css', status:'done', ...makeScore(219), questions:22, submittedAt:'2026-06-18 19:52' },
+          { skillId:'js', status:'done', ...makeScore(228), questions:25, submittedAt:'2026-06-18 20:41' }
+        ] }],
+        skills:[
+          { skillId:'html_css', status:'done', ...makeScore(237), questions:23, minutes:30, submittedAt:'2026-07-18 20:41' },
+          { skillId:'js', status:'todo', score:null, questions:25, minutes:30 }
+        ] },
+      { id:'p3', name:'产品思维自测', intro:'从需求洞察到 PRD 表达的产品基础测评', source:'public', deadline:'', attempts:[],
+        skills:[
+          { skillId:'req_analysis', status:'todo', score:null, questions:22, minutes:30 },
+          { skillId:'prd', status:'todo', score:null, questions:20, minutes:25 }
+        ] },
+      { id:'p4', name:'视觉设计基础自测', intro:'覆盖视觉基础、Figma 与设计规范', source:'public', deadline:'',
+        attempts:[{ id:'p4-a1', completedAt:'2026-05-22 15:30', skills:[
+          { skillId:'visual_basic', status:'done', ...makeScore(210), questions:24, submittedAt:'2026-05-22 14:48' },
+          { skillId:'figma', status:'done', ...makeScore(231), questions:22, submittedAt:'2026-05-22 15:30' }
+        ] }],
+        skills:[
+          { skillId:'visual_basic', status:'done', ...makeScore(225), questions:24, minutes:30, submittedAt:'2026-07-30 10:24' },
+          { skillId:'figma', status:'done', ...makeScore(246), questions:22, minutes:30, submittedAt:'2026-07-30 11:06' }
         ] }
     ];
 
-    let state = { page:'home', role:null, homeCat:'全部', adminTab:'home', studentPage:'tasks', currentTaskId:null, currentSkillId:null, checks:{camera:false,screen:false,identity:false}, examIndex:0, answers:{}, deptFilter:'all', deptSearch:'', treeOpen:true, peopleSearch:'', checkedStudents:[], peoplePage:1, peopleView:'list', editingId:null, pendingDelete:null, resetTarget:null, focusKey:null,
+    // 平台统一维护的公开测评配置；上架后对所有普通考生开放
+    let publicCatalog = [
+      { id:'p1', name:'Java 工程能力自测', intro:'检验 Java 语言基础、并发与 JVM 核心能力', skillIds:['java','algorithm'], participants:1864, status:'已上架', updatedAt:'2026-08-08' },
+      { id:'p2', name:'前端基础能力自测', intro:'覆盖页面开发与 JavaScript 工程基础', skillIds:['html_css','js'], participants:1327, status:'已上架', updatedAt:'2026-08-06' },
+      { id:'p3', name:'产品思维自测', intro:'从需求洞察到 PRD 表达的产品基础测评', skillIds:['req_analysis','prd'], participants:968, status:'已上架', updatedAt:'2026-08-02' },
+      { id:'p4', name:'视觉设计基础自测', intro:'覆盖视觉基础、Figma 与设计规范', skillIds:['visual_basic','figma'], participants:641, status:'已上架', updatedAt:'2026-07-30' },
+      { id:'p5', name:'后端框架综合测评', intro:'覆盖 Spring Boot 与数据库工程能力', skillIds:['spring','mysql'], participants:0, status:'草稿', updatedAt:'2026-08-09' }
+    ];
+
+    let state = { page:'home', role:null, studentPasswordChanged:false, publicSiteTab:'intro', homeCat:'全部', adminTab:'home', studentPage:'tasks', taskTab:'todo', currentTaskId:null, currentSkillId:null, profileSource:'assigned', profileOpen:null, checks:{camera:false,screen:false,identity:false}, examIndex:0, answers:{}, deptFilter:'all', deptSearch:'', treeOpen:true, peopleSearch:'', checkedStudents:[], peoplePage:1, peopleView:'list', editingId:null, pendingDelete:null, pendingRemove:null, pendingAdminSave:null, currentAnomalyCandidateId:null, currentEvidenceId:null, anomalySkill:'all', anomalyType:'all', resetTarget:null, focusKey:null,
       assessView:'list', assessSearch:'', assessFrom:'', assessTo:'', assessStatus:'全部',
-      wizardStep:1, draft:null, editingAssessId:null, currentAssessId:null, skillSearch:'', skillCat:skills[0].category, assignSearch:'', assignDept:'all', assignPage:1, batchText:'', batchResult:null, detailSearch:'', detailTab:'progress' };
+      wizardStep:1, draft:null, editingAssessId:null, currentAssessId:null, skillSearch:'', skillCat:skills[0].category, assignSearch:'', assignDept:'all', assignPage:1, batchText:'', batchResult:null, detailSearch:'', kpOpen:null,
+      importAssess:{ stage:'upload', file:'', errors:[] } };
+    const trialLeads = [];
     const $ = (s) => document.querySelector(s);
     const skillById = id => skills.find(s => s.id === id);
     const skillName = id => skillById(id)?.name || id;
-    const MASTERY = 210;
+    const MASTERY_RAW = 210;
     const skillOf = id => skills.find(s => s.id === id) || { name:id, category:'', intro:'' };
     const deptName = id => departments.find(d => d.id === id)?.name || '未分配';
     const deptCount = id => candidates.filter(c => c.deptId === id).length;
+    const roleBadges = c => `<div class="role-badges"><span class="badge badge-gray">考生</span>${c.adminRole==='system'?'<span class="badge badge-blue">系统管理员</span>':c.adminRole==='admin'?'<span class="badge badge-orange">管理员</span>':''}</div>`;
     const taskById = id => studentTasks.find(t => t.id === id);
     const doneSkills = t => t.skills.filter(s => s.status === 'done');
     const isTaskDone = t => doneSkills(t).length === t.skills.length;
-    const FULL_SCORE = 300;
-    // 6 级标准评价量表，与甄才测评技能量表一致
-    const LEVELS = [
-      { min:270, name:'专家' }, { min:240, name:'精通' }, { min:210, name:'掌握' },
-      { min:180, name:'熟悉' }, { min:120, name:'了解' }, { min:0, name:'初学' }
-    ];
-    const levelOf = v => LEVELS.find(l => v >= l.min).name;
-    const levelIndex = v => 5 - LEVELS.findIndex(l => v >= l.min);
+    const FULL_SCORE = 100;
+    const levelOf = record => record?.level || levelFromRaw(record?.rawScore ?? 0);
     const pctOf = v => Math.round(v / FULL_SCORE * 100);
+    const scoreVisible = t => t.source === 'public' || t.resultPublic !== 'no';
+    const hasOrdinaryRight = () => candidates[0]?.rights?.ordinary === 'active';
+    const publicHistory = t => [
+      ...(t.attempts || []),
+      ...(isTaskDone(t) ? [{ id:`${t.id}-current`, completedAt:doneSkills(t).map(s=>s.submittedAt).sort().reverse()[0], skills:t.skills }] : [])
+    ].sort((a,b)=>(b.completedAt||'').localeCompare(a.completedAt||''));
     const assessById = id => assessments.find(a => a.id === id);
     const stuById = id => candidates.find(c => c.id === id) || { name:'--', account:'--', deptId:'' };
     const progOf = (a, cid) => a.progress?.[cid]?.skills || {};
@@ -1279,8 +1483,9 @@
     const progAt = (a, cid) => { const v = Object.values(progOf(a, cid)).map(x => x.at).sort(); return v.length ? v[v.length - 1] : '--'; };
     const assessDone = a => a.candidateIds.filter(cid => progFull(a, cid)).length;
     const assessPct = a => a.candidateIds.length ? Math.round(assessDone(a) / a.candidateIds.length * 100) : 0;
+    const anomaliesOf = (assessId, candidateId) => anomalyEvents.filter(e=>e.assessId===assessId&&e.candidateId===candidateId);
 
-    // 全院所有技能测评记录（跨测评拉平），供后台首页统计使用
+    // 当前企业所有技能测评记录（跨测评拉平），供后台首页统计使用
     function allRecords() {
       const out = [];
       assessments.forEach(a => a.candidateIds.forEach(cid =>
@@ -1297,12 +1502,14 @@
       const keepScroll = viewKey === lastViewKey;
       const y = window.scrollY;
       lastViewKey = viewKey;
+      const gate = state.page === 'home' ? '' : `<div class="mobile-gate"><div class="mg-card"><b>请使用电脑访问</b><p>测评需要摄像头、屏幕共享等防作弊环境检测，手机端暂不支持答题与后台操作。你可以在手机上浏览产品首页。</p><button class="btn btn-primary" data-page="home">返回首页</button></div></div>`;
       if (state.page === 'home') app.innerHTML = publicPage();
       if (state.page === 'login') app.innerHTML = loginPage();
       if (state.page === 'admin') app.innerHTML = adminShell();
       if (state.page === 'student') app.innerHTML = studentShell();
       if (state.page === 'check') app.innerHTML = checkPage();
       if (state.page === 'exam') app.innerHTML = examPage();
+      if (gate) app.insertAdjacentHTML('beforeend', gate);
       bindEvents();
       window.scrollTo(0, keepScroll ? y : 0);
     }
@@ -1321,17 +1528,17 @@
               <div class="shot-kpi"><b>6</b><span>未完成</span></div>
             </div>
             <div class="shot-card">
-              <div class="shot-row"><span class="nm">林晓宇</span><span class="tr"><i style="width:82%"></i></span><span class="vl">246</span><span class="lv">精通</span></div>
-              <div class="shot-row"><span class="nm">周嘉宁</span><span class="tr"><i style="width:71%"></i></span><span class="vl">213</span><span class="lv">掌握</span></div>
-              <div class="shot-row"><span class="nm">沈思远</span><span class="tr"><i style="width:91%"></i></span><span class="vl">273</span><span class="lv">专家</span></div>
-              <div class="shot-row"><span class="nm">许安然</span><span class="tr"><i style="width:63%"></i></span><span class="vl">189</span><span class="lv">熟悉</span></div>
+              <div class="shot-row"><span class="nm">林晓宇</span><span class="tr"><i style="width:82%"></i></span><span class="vl">82</span><span class="lv">精通</span></div>
+              <div class="shot-row"><span class="nm">周嘉宁</span><span class="tr"><i style="width:71%"></i></span><span class="vl">71</span><span class="lv">掌握</span></div>
+              <div class="shot-row"><span class="nm">沈思远</span><span class="tr"><i style="width:91%"></i></span><span class="vl">91</span><span class="lv">专家</span></div>
+              <div class="shot-row"><span class="nm">许安然</span><span class="tr"><i style="width:63%"></i></span><span class="vl">63</span><span class="lv">熟悉</span></div>
             </div>
           </div>
         </div></div>`;
     }
 
     function shotExam() {
-      return `<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>学员端 · 自适应答题</span></div>
+      return `<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>考生端 · 自适应答题</span></div>
         <div class="shot-body">
           <div class="shot-main" style="background:#fff">
             <div style="display:flex;align-items:center;justify-content:space-between">
@@ -1355,15 +1562,19 @@
       return `<main class="public">
         <header class="topbar">
           <div class="brand-wrap">${brand()}</div>
-          <nav class="nav"><a href="#scene">应用场景</a><a href="#tech">测评原理</a><a href="#product">产品功能</a><a href="#skills">技能范围</a><a href="#faq">常见问题</a></nav>
-          <div class="actions"><button class="btn btn-primary" data-page="login">登录</button></div>
+          <nav class="site-tabs">
+            <button class="${state.publicSiteTab==='intro'?'active':''}" data-public-site-tab="intro">产品介绍</button>
+            <button class="${state.publicSiteTab==='assess'?'active':''}" data-public-site-tab="assess">公开测评</button>
+          </nav>
+          <div class="actions"><button class="btn btn-soft" data-trial>申请试用</button><button class="btn btn-primary" data-page="login">登录</button></div>
         </header>
 
+        ${state.publicSiteTab === 'intro' ? `
         <section class="hero-wrapper"><div class="hero">
           <div class="hero-copy">
-            <div class="eyebrow">面向高校的标准化技能测评 SaaS</div>
+            <div class="eyebrow">面向组织的标准化技能测评 SaaS</div>
             <h1>让每一项能力都有<em>准确刻度</em></h1>
-            <p class="hero-lead">基于 IRT 自适应测评引擎，用少量题目精准定位一项技能的真实水平。一组可比较的技能分数，帮助学校看见学员的能力坐标，让教学与就业评估更有据可依。</p>
+            <p class="hero-lead">基于 IRT 自适应测评引擎，用少量题目精准定位一项技能的真实水平。一组可比较的技能分数，帮助组织看见每个人的能力坐标，让培养与选用评估更有据可依。</p>
             <div class="hero-actions">
               <button class="btn btn-lg btn-primary" data-page="login">进入测评平台</button>
               <a class="btn btn-lg btn-on-dark" href="#tech">
@@ -1378,40 +1589,40 @@
           <div class="metric-card">${ico.shield}<div><b>7 项</b><span>测评算法国家发明专利</span></div></div>
           <div class="metric-card">${ico.target}<div><b>90%</b><span>测评结果可信度</span></div></div>
           <div class="metric-card">${ico.chart}<div><b>20~30 题</b><span>单技能题量，自适应出题</span></div></div>
-          <div class="metric-card">${ico.book}<div><b>15 项</b><span>首批标准技能 · 300 分 6 级量表</span></div></div>
+          <div class="metric-card">${ico.book}<div><b>15 项</b><span>首批标准技能 · 100 分 6 级量表</span></div></div>
         </div></div>
 
         <section class="section" id="scene"><div class="section-inner">
           <div class="section-head">
-            <h2>学校可以用它做什么</h2>
-            <p>不做课程、不做招聘，只解决一件事：把学员的专业技能水平，测成一组可比较、可追踪、可交付的数据。</p>
+            <h2>可以用它做什么</h2>
+            <p>不做课程、不做招聘，只解决一件事：把一个人的专业技能水平，测成一组可比较、可追踪、可交付的数据。</p>
           </div>
           <div class="scene-grid">
             <article class="scene">
               <div class="scene-no">SCENE 01</div>
-              <h3>入学与学期能力摸底</h3>
-              <p>新生入学或学期初，对整届学员做一次技能基线测评，掌握真实起点，为分层教学与课程设置提供依据。</p>
+              <h3>批量能力摸底</h3>
+              <p>对一批考生做一次技能基线测评，掌握真实起点，为分层培养与资源投放提供依据。</p>
               <div class="scene-meta">
-                <div><em>谁在用</em>教务处、专业负责人</div>
-                <div><em>拿到什么</em>全班技能分布与薄弱项清单</div>
+                <div><em>谁在用</em>管理部门、方向负责人</div>
+                <div><em>拿到什么</em>整批技能分布与技能明细</div>
               </div>
             </article>
             <article class="scene">
               <div class="scene-no">SCENE 02</div>
-              <h3>课程教学效果检测</h3>
-              <p>围绕一门课涉及的技能做前后两轮测评，用同一把尺子对比学员在知识点上的掌握度变化，验证教学效果。</p>
+              <h3>培养效果检测</h3>
+              <p>围绕一组技能做前后两轮测评，用同一把尺子对比掌握度变化，验证培养效果。</p>
               <div class="scene-meta">
-                <div><em>谁在用</em>任课教师、教研室</div>
-                <div><em>拿到什么</em>知识点掌握度变化与教学改进方向</div>
+                <div><em>谁在用</em>培训负责人、教研团队</div>
+                <div><em>拿到什么</em>掌握度变化与改进方向</div>
               </div>
             </article>
             <article class="scene">
               <div class="scene-no">SCENE 03</div>
-              <h3>就业前能力盘点</h3>
-              <p>毕业季前对学员按目标岗位方向组合技能测评，输出可对外呈现的个人能力报告，支撑简历与校招推荐。</p>
+              <h3>岗位能力盘点</h3>
+              <p>按目标技能分类组合测评，输出清晰的个人技能分数，支撑选拔与培养。</p>
               <div class="scene-meta">
-                <div><em>谁在用</em>就业指导中心、辅导员</div>
-                <div><em>拿到什么</em>个人技能报告与能力标签</div>
+                <div><em>谁在用</em>用人部门、推荐负责人</div>
+                <div><em>拿到什么</em>个人技能成绩与能力标签</div>
               </div>
             </article>
           </div>
@@ -1420,7 +1631,7 @@
         <section class="section alt" id="tech"><div class="section-inner">
           <div class="section-head">
             <h2>为什么 20~30 题就能测准</h2>
-            <p>基于项目反应理论（IRT）的计算机自适应测评。每答一题，引擎重新估计能力值并推送难度匹配的下一题，直到估计收敛为止。</p>
+            <p>基于项目反应理论（IRT）的计算机自适应测评。每答一题，系统重新判断能力水平并推送难度匹配的下一题，直到判断稳定为止。</p>
           </div>
           <div class="irt-flow">
             <div class="irt-step"><b>1</b><h4>能力初步估计</h4><p>结合技能知识树给出初始能力先验，确定第一题难度</p></div>
@@ -1431,23 +1642,23 @@
             <div class="irt-arrow">${ico.arrowRight}</div>
             <div class="irt-step"><b>4</b><h4>重新估计能力</h4><p>用极大似然迭代更新能力值 θ，误差随题量快速收窄</p></div>
             <div class="irt-arrow">${ico.arrowRight}</div>
-            <div class="irt-step"><b>5</b><h4>收敛即终止</h4><p>误差达到阈值且知识点覆盖完整时结束，锁定该技能最终得分</p></div>
+            <div class="irt-step"><b>5</b><h4>稳定即终止</h4><p>能力判断稳定且知识点覆盖完整时结束，锁定该技能最终得分</p></div>
           </div>
-          <p class="irt-loop">步骤 2 – 4 循环执行，因此每位学员的题目与题量都不相同</p>
+          <p class="irt-loop">步骤 2 – 4 循环执行，因此每位考生的题目与题量都不相同</p>
         </div></section>
 
         <section class="section" id="product"><div class="split">
           <div class="split-copy">
-            <span class="split-eyebrow">教师端 · 运营管理后台</span>
+            <span class="split-eyebrow">管理端 · 运营管理后台</span>
             <h2>建档、开考、跟进，一个后台管到底</h2>
-            <p>按部门维护学员账号，三步创建一次测评，全程掌握谁做了、谁没做、做得怎么样。</p>
+            <p>按部门维护考生账号，三步创建一次测评，全程掌握谁做了、谁没做、做得怎么样。</p>
             <div class="split-list">
-              <div>${CHECK}按部门维护学员档案，支持模板批量导入</div>
-              <div>${CHECK}三步创建测评：基本信息 → 选技能 → 指派学员</div>
-              <div>${CHECK}批量指派，粘贴手机号 / 邮箱 / 学号自动校验</div>
+              <div>${CHECK}按部门维护考生档案，支持模板批量导入</div>
+              <div>${CHECK}三步创建测评，也支持 Excel 模板整场导入</div>
+              <div>${CHECK}批量指派，粘贴手机号 / 邮箱 / 学号工号自动校验</div>
               <div>${CHECK}首页看板汇总待办、进度与热门技能</div>
-              <div>${CHECK}测评详情双视图：测评进度 + 技能成绩矩阵</div>
-              <div>${CHECK}个人报告在线查看与下载，部门报告一键导出</div>
+              <div>${CHECK}测评详情一张表看进度与各技能成绩</div>
+              <div>${CHECK}结果列表一键导出 Excel</div>
             </div>
           </div>
           ${shotAssess()}
@@ -1455,14 +1666,14 @@
 
         <section class="section alt"><div class="split rev">
           <div class="split-copy">
-            <span class="split-eyebrow">学员端 · 测评与能力档案</span>
-            <h2>一次测评，一份看得懂的能力说明书</h2>
-            <p>从领取任务到拿到报告全流程自助完成，每项技能单独开考、单独计分，结果精确到知识点。</p>
+            <span class="split-eyebrow">考生端 · 测评与能力档案</span>
+            <h2>一次测评，一组看得懂的能力分数</h2>
+            <p>从领取任务到看到成绩全流程自助完成，每项技能单独开考、单独计分。</p>
             <div class="split-list">
               <div>${CHECK}任务卡片清晰展示技能数、知识点与截止时间</div>
               <div>${CHECK}开考前环境检测，考中全程监控</div>
               <div>${CHECK}每项技能单独出分、单独定级</div>
-              <div>${CHECK}知识点掌握度诊断，精准定位薄弱环节</div>
+              <div>${CHECK}公开测评自主选测，无需管理员指派</div>
               <div>${CHECK}能力档案跨测评聚合，形成个人技能坐标</div>
             </div>
           </div>
@@ -1472,7 +1683,7 @@
         <section class="section" id="skills"><div class="section-inner">
           <div class="section-head">
             <h2>首批 15 项标准技能</h2>
-            <p>每个技能均内置固定知识树，知识点不可删减，保证不同学校、不同批次之间可横向比较。</p>
+            <p>每个技能均内置固定知识树，知识点不可删减，保证不同组织、不同批次之间可横向比较。</p>
           </div>
           <div class="skill-tabs">${cats.map(c=>`<button class="${state.homeCat===c?'active':''}" data-home-cat="${c}">${c}${c==='全部'?` (${skills.length})`:` (${skills.filter(s=>s.category===c).length})`}</button>`).join('')}</div>
           <div class="skills-grid">
@@ -1482,7 +1693,7 @@
               <p>${s.intro}</p>
               <div class="skill-card-foot">
                 <span>${ico.chart}${kpCount(s.id)} 个知识点 · 6 评价等级</span>
-                <span>300 分 · 20~30 题</span>
+                <span>${ico.users}${measuredCount(s.id)} 人测过</span>
               </div>
             </article>`).join('')}
           </div>
@@ -1491,13 +1702,13 @@
         <section class="section alt" id="process"><div class="section-inner">
           <div class="section-head">
             <h2>从建档到看分，四步完成</h2>
-            <p>标准模板导入学员账号，再由教师创建并指派测评，学员登录即可开始，全流程无需研发介入。</p>
+            <p>标准模板导入考生账号，再由管理员创建并指派测评，考生登录即可开始，全流程无需研发介入。</p>
           </div>
           <div class="steps">
-            <div class="step"><div class="step-num">STEP 01</div><h3>导入学员</h3><p>下载标准模板，按部门批量创建学员账号，建立档案。</p></div>
+            <div class="step"><div class="step-num">STEP 01</div><h3>导入考生</h3><p>下载标准模板，按部门批量创建考生账号，建立档案。</p></div>
             <div class="step"><div class="step-num">STEP 02</div><h3>创建测评</h3><p>填写基本信息与防作弊规则，跨方向勾选技能组合。</p></div>
-            <div class="step"><div class="step-num">STEP 03</div><h3>指派学员</h3><p>按部门筛选或粘贴名单批量指派，发布后学员即可开考。</p></div>
-            <div class="step"><div class="step-num">STEP 04</div><h3>看分导报告</h3><p>跟踪进度与技能成绩，导出个人报告与部门报告。</p></div>
+            <div class="step"><div class="step-num">STEP 03</div><h3>指派考生</h3><p>按部门筛选或粘贴名单批量指派，发布后考生即可开考。</p></div>
+            <div class="step"><div class="step-num">STEP 04</div><h3>跟进与导出</h3><p>一张表跟踪进度与各技能成绩，结果一键导出 Excel。</p></div>
           </div>
         </div></section>
 
@@ -1507,33 +1718,56 @@
             <p>关于题库、实施与数据的几个高频问题。</p>
           </div>
           <div class="faq-grid">
-            <div class="faq"><h4><em>Q</em>不同学员的题目会重复吗？</h4><p>不会大量重复。自适应引擎按能力动态选题并做曝光控制，不同学员之间的答题重复率低于 30%，同一学员两次测评的题目也不相同。</p></div>
+            <div class="faq"><h4><em>Q</em>不同考生的题目会重复吗？</h4><p>不会大量重复。自适应引擎按能力动态选题并做曝光控制，不同考生之间的答题重复率低于 30%，同一考生两次测评的题目也不相同。</p></div>
             <div class="faq"><h4><em>Q</em>为什么全是客观题，没有编程题？</h4><p>当前标准技能库均为客观题，目的是保证自动化组卷与即时出分。编程与主观题属于后续能力规划，本期不含。</p></div>
-            <div class="faq"><h4><em>Q</em>一次最多能测多少学员？</h4><p>平台不限制单场人数，测评窗口内学员可自行安排时间开考。建议按部门分批组织，便于监考与进度跟进。</p></div>
-            <div class="faq"><h4><em>Q</em>需要新增本校特有的技能怎么办？</h4><p>可在标准技能库基础上定制新增，需要完成能力标准确认、AI 出题与人工审核，通常周期为 1-2 周。</p></div>
-            <div class="faq"><h4><em>Q</em>测评公平怎么保证？</h4><p>开考前需通过摄像头、屏幕共享与身份验证三项环境检测；考中全程监控并按配置的切屏规则判定异常，报告附带诚信记录。</p></div>
-            <div class="faq"><h4><em>Q</em>学员数据和成绩安全吗？</h4><p>学员账号与成绩数据按学校独立隔离存储，报告是否对学员公布、公布哪些内容，均由教师在创建测评时自行配置。</p></div>
+            <div class="faq"><h4><em>Q</em>一次最多能测多少人？</h4><p>平台不限制单场人数，测评窗口内考生可自行安排时间开考。建议按部门分批组织，便于监考与进度跟进。</p></div>
+            <div class="faq"><h4><em>Q</em>需要新增专有技能怎么办？</h4><p>可在标准技能库基础上定制新增，需要完成能力标准确认、AI 出题与人工审核，通常周期为 1-2 周。</p></div>
+            <div class="faq"><h4><em>Q</em>测评公平怎么保证？</h4><p>开考前需通过摄像头、屏幕共享与身份验证三项环境检测；考中全程监控，并按配置的切屏规则判定异常。</p></div>
+            <div class="faq"><h4><em>Q</em>考生数据和成绩安全吗？</h4><p>考生账号与成绩数据按组织独立隔离存储，测评结果是否对考生公布，由管理员在创建测评时自行配置。</p></div>
           </div>
         </div></section>
 
         <section class="cta">
-          <h2>给学员一把准确的能力尺子</h2>
-          <p>从导入名单到拿到报告，一次演示即可看到完整流程。</p>
+          <h2>给每个人一把准确的能力尺子</h2>
+          <p>从导入名单到看到成绩，一次演示即可看到完整流程。</p>
           <div class="cta-actions">
             <button class="btn btn-lg btn-on-brand" data-page="login">立即体验演示环境</button>
-            <button class="btn btn-lg btn-on-dark" data-toast="演示预约申请已提交，我们会尽快与您联系（原型演示）">预约产品演示</button>
+            <button class="btn btn-lg btn-on-dark" data-public-site-tab="assess">查看公开测评</button>
           </div>
         </section>
+        ` : publicAssessmentLanding()}
 
         <footer class="public-footer">
           <div class="brand-wrap">${brand()}</div>
-          <span>高校技能测评 · 演示原型</span>
+          <span>标准化技能测评 · 演示原型</span>
+          <button class="btn btn-on-dark" data-trial>申请试用</button>
         </footer>
       </main>`;
     }
 
+    function publicAssessmentLanding() {
+      const list = publicCatalog.filter(x=>x.status==='已上架');
+      return `<section class="public-assess-hero">
+        <h1>公开测评</h1>
+        <p>选择感兴趣的标准技能测评，登录后即可自主参加。每项技能采用自适应出题，可重复测评并持续沉淀能力记录。</p>
+      </section>
+      <section class="public-assess-wrap"><div class="public-assess-inner">
+        <div class="public-assess-head"><div><h2>全部公开测评</h2><p>当前共开放 ${list.length} 项测评，登录后可查看个人进度与历次成绩</p></div><span class="badge badge-blue">${list.length} 项可测</span></div>
+        <div class="public-assess-grid">${list.map(x=>{
+          const kpTotal=x.skillIds.reduce((n,id)=>n+kpCount(id),0);
+          return `<article class="public-assess-card">
+            <div class="pc-head"><h3>${x.name}</h3><span class="badge badge-green">开放中</span></div>
+            <p>${x.intro}</p>
+            <div class="skill-tags">${x.skillIds.map(id=>`<span>${skillName(id)}</span>`).join('')}</div>
+            <div class="public-assess-meta"><span>${ico.list}${x.skillIds.length} 项技能</span><span>${ico.chart}${kpTotal} 个知识点</span><span>${ico.users}${x.participants} 人次</span></div>
+            <button class="btn btn-primary" data-page="login">去测评 ${ico.arrowRight}</button>
+          </article>`;
+        }).join('')}</div>
+      </div></section>`;
+    }
+
     function brand(sub) {
-      return `<div class="brand"><span class="brand-mark">甄</span><div>51CTO甄才测评<small>${sub || '高校技能测评平台'}</small></div></div>`;
+      return `<div class="brand"><span class="brand-mark">甄</span><div>51CTO甄才测评<small>${sub || '标准化技能测评平台'}</small></div></div>`;
     }
 
     function loginPage() {
@@ -1551,9 +1785,9 @@
           <div class="brand-wrap">${brand()}</div>
           <div class="login-quote">
             <h2>用技能说话，<br>让成长有迹可循。</h2>
-            <p>测评不需要复杂。每一次选择、每一道题、每一个分数，都只服务于一件事：更准确地看见学员的真实能力。</p>
+            <p>测评不需要复杂。每一次选择、每一道题、每一个分数，都只服务于一件事：更准确地看见考生的真实能力。</p>
           </div>
-          <small style="color:#64748b">© 2026 51CTO甄才测评 · 高校版</small>
+          <small style="color:#64748b">© 2026 51CTO甄才测评</small>
         </aside>
         <main class="login-main"><div class="login-box">
           <button class="crumb" data-page="home">
@@ -1570,8 +1804,8 @@
           <div class="demo-accounts">
             <span>原型快速体验</span>
             <div class="demo-grid">
-              <button class="demo-role" data-login="admin"><b>校方管理员</b><small>人员 / 测评 / 成绩</small></button>
-              <button class="demo-role" data-login="student"><b>学员端</b><small>任务 / 答题 / 看分</small></button>
+              <button class="demo-role" data-login="admin"><b>管理员</b><small>人员 / 测评 / 成绩</small></button>
+              <button class="demo-role" data-login="student"><b>考生端</b><small>任务 / 答题 / 看分</small></button>
             </div>
           </div>
         </div></main>
@@ -1580,17 +1814,23 @@
 
     const adminNav = [
       ['home', ico.grid, '首页'],
-      ['people', ico.users, '学员管理'],
+      ['people', ico.users, '考生管理'],
       ['assessments', ico.target2, '测评管理']
     ];
     function adminShell() {
-      const titles = { home:'首页', people:'学员管理', assessments:'测评管理' };
+      const titles = { home:'首页', people:'考生管理', assessments:'测评管理' };
       return `<div class="shell">
-        <aside class="sidebar">${brand('运营管理后台')}<nav class="side-nav">${adminNav.map(n=>`<button data-admin-tab="${n[0]}" class="${state.adminTab===n[0]?'active':''}"><span class="nav-icon">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</nav></aside>
+        <aside class="sidebar">
+          <div class="tenant" title="${TENANT}">${TENANT_LOGO
+            ? `<img class="tenant-logo" src="${TENANT_LOGO}" alt="${TENANT} Logo">`
+            : `<span class="tenant-mark">${TENANT.trim().charAt(0)}</span>`}<div><b>${TENANT}</b><span>企业管理后台</span></div></div>
+          <nav class="side-nav">${adminNav.map(n=>`<button data-admin-tab="${n[0]}" class="${state.adminTab===n[0]?'active':''}"><span class="nav-icon">${n[1]}</span><span>${n[2]}</span></button>`).join('')}</nav>
+          <div class="side-powered">由<b>51CTO甄才测评</b>提供技术支持</div>
+        </aside>
         <main class="main"><header class="app-header"><h1>${titles[state.adminTab]}</h1>
           <div class="stu-user">
-            <span class="avatar">王</span>
-            <div><b>王老师</b><span>计算机学院 · 教师</span></div>
+            <span class="avatar">陈</span>
+            <div><b>陈管理员</b><span>管理员</span></div>
             <button class="stu-logout" data-page="home">退出</button>
           </div>
         </header><div class="app-content">${adminContent()}</div></main>
@@ -1610,7 +1850,7 @@
       const pages = Math.max(1, Math.ceil(list.length / pageSize));
       state.peoplePage = Math.min(state.peoplePage, pages);
       const rows = list.slice((state.peoplePage - 1) * pageSize, state.peoplePage * pageSize);
-      const deptTitle = state.deptFilter === 'all' ? '全部学员' : deptName(state.deptFilter);
+      const deptTitle = state.deptFilter === 'all' ? '全部考生' : deptName(state.deptFilter);
       const allChecked = rows.length > 0 && rows.every(c => state.checkedStudents.includes(c.id));
       const picked = state.checkedStudents.length;
       const dq = state.deptSearch.trim();
@@ -1629,20 +1869,20 @@
             <h2>${deptTitle} <span>(${list.length} 人)</span></h2>
           </div>
           <div class="people-tools">
-            <button class="btn btn-primary btn-sm" data-add-student>${ico.plus} 添加学员</button>
+            <button class="btn btn-primary btn-sm" data-add-student>${ico.plus} 添加考生</button>
             <button class="btn btn-ghost btn-sm" data-reset-pwd ${picked?'':'disabled'}>${ico.key} 批量重置密码</button>
             <button class="btn btn-ghost btn-sm" data-modal="import">批量导入</button>
             ${picked?`<span class="sel-tip">已选 <b>${picked}</b> 人</span>`:''}
-            <div class="right"><input class="search" placeholder="搜索姓名 / 学号 / 手机号 / 邮箱" value="${state.peopleSearch}" data-people-search></div>
+            <div class="right"><input class="search" placeholder="搜索姓名 / 学号工号 / 手机号 / 邮箱" value="${state.peopleSearch}" data-people-search></div>
           </div>
           <div style="overflow:auto"><table>
-            <thead><tr><th style="width:38px"><input type="checkbox" class="chk" data-check-all ${allChecked?'checked':''}></th><th>姓名</th><th>部门</th><th>学号</th><th>手机号</th><th>邮箱</th><th style="width:140px">操作</th></tr></thead>
+            <thead><tr><th style="width:38px"><input type="checkbox" class="chk" data-check-all ${allChecked?'checked':''}></th><th>姓名</th><th>部门</th><th>账号角色</th><th>学号 / 工号</th><th>手机号</th><th>邮箱</th><th style="width:140px">操作</th></tr></thead>
             <tbody>${rows.length ? rows.map(c=>`<tr>
               <td><input type="checkbox" class="chk" data-check-student="${c.id}" ${state.checkedStudents.includes(c.id)?'checked':''}></td>
               <td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td>
-              <td>${deptName(c.deptId)}</td><td>${c.account}</td><td>${c.phone||'--'}</td><td>${c.email||'--'}</td>
-              <td><div class="actions"><button class="icon-btn" title="编辑" data-edit-student="${c.id}">${ico.edit}</button><button class="icon-btn" title="重置密码" data-reset-one="${c.id}">${ico.key}</button><button class="icon-btn danger" title="删除" data-del-student="${c.id}">${ico.del}</button></div></td>
-            </tr>`).join('') : `<tr><td colspan="7" style="text-align:center;padding:40px;color:#94a3b8">该部门暂无学员，点击右上角「添加学员」创建账号</td></tr>`}</tbody>
+              <td>${deptName(c.deptId)}</td><td>${roleBadges(c)}</td><td>${c.account||'--'}</td><td>${c.phone||'--'}</td><td>${c.email||'--'}</td>
+              <td><div class="actions"><button class="icon-btn" title="编辑" data-edit-student="${c.id}">${ico.edit}</button><button class="icon-btn" title="重置密码" data-reset-one="${c.id}">${ico.key}</button><button class="icon-btn danger" title="${c.adminRole==='system'?'系统管理员不可在企业管理端删除':'删除'}" data-del-student="${c.id}" ${c.adminRole==='system'?'disabled':''}>${ico.del}</button></div></td>
+            </tr>`).join('') : `<tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8">该部门暂无考生，点击右上角「添加考生」创建账号</td></tr>`}</tbody>
           </table></div>
           <div class="pager">
             <span>共 ${list.length} 条</span>
@@ -1656,20 +1896,26 @@
 
     function studentFormPage() {
       const editing = state.editingId ? candidates.find(c => c.id === state.editingId) : null;
-      const v = editing || { name:'', account:'', deptId:departments[0]?.id, phone:'', email:'' };
-      return `<button class="crumb" data-cancel-student>${ico.arrowLeft} 返回学员管理</button>
+      const v = editing || { name:'', account:'', deptId:departments[0]?.id, phone:'', email:'', adminRole:'none' };
+      const isSystemAdmin = v.adminRole === 'system';
+      return `<button class="crumb" data-cancel-student>${ico.arrowLeft} 返回考生管理</button>
       <div class="form-wrap"><div class="form-card">
-        <h2>${editing ? '编辑学员' : '添加学员'}</h2>
-        <p>${editing ? `正在修改 ${v.name} 的账号信息` : '创建后学员可使用手机号或邮箱登录测评平台'}</p>
+        <h2>${editing ? '编辑考生' : '添加考生'}</h2>
+        <p>${editing ? `正在修改 ${v.name} 的账号信息` : '创建后考生可使用手机号或邮箱登录测评平台'}</p>
         <div class="fm-grid">
           <div class="fm-row"><label><span class="req">*</span>姓名</label><div class="fm-ctl"><input class="input" id="f-name" value="${v.name}" placeholder="请输入姓名"></div></div>
           <div class="fm-row"><label><span class="req">*</span>部门</label><div class="fm-ctl"><select class="select" id="f-dept">${departments.map(d=>`<option value="${d.id}" ${v.deptId===d.id?'selected':''}>${d.name}</option>`).join('')}</select></div></div>
           <div class="fm-row"><label>手机号</label><div class="fm-ctl"><input class="input" id="f-phone" value="${v.phone}" placeholder="手机或邮箱二选一必填"></div></div>
           <div class="fm-row"><label>邮箱</label><div class="fm-ctl"><input class="input" id="f-email" value="${v.email}" placeholder="手机或邮箱二选一必填"></div></div>
-          <div class="fm-row"><label><span class="req">*</span>学号</label><div class="fm-ctl"><input class="input" id="f-account" value="${v.account}" placeholder="请输入学号"></div></div>
+          <div class="fm-row"><label>学号 / 工号</label><div class="fm-ctl"><input class="input" id="f-account" value="${v.account}" placeholder="选填，用于与内部系统对齐"></div></div>
         </div>
-        <div class="form-note">${ico.alert}<div>手机号和邮箱均可作为学员的登录账号，<b>至少填写其中一项</b>。${editing ? '' : '新账号的初始密码为 123456，创建后可在列表中为学员重置密码。'}</div></div>
-        <div class="form-foot"><button class="btn btn-ghost" data-cancel-student>取消</button><button class="btn btn-primary" data-save-student>${editing ? '保存修改' : '创建学员账号'}</button></div>
+        <div class="permission-box">
+          <div><b>管理后台权限</b><p>${isSystemAdmin?'该账号是系统管理员，权限由系统预设，企业管理端不可取消。':'开启后，该账号可同时进入考生端和企业管理后台。'}</p>
+          ${isSystemAdmin?'<div class="system-admin-note">系统管理员权限已锁定，企业管理端不可取消。</div>':''}</div>
+          <label class="switch" title="${isSystemAdmin?'系统管理员权限不可在企业管理端取消':'设为企业管理员'}"><input type="checkbox" id="f-admin" ${v.adminRole!=='none'?'checked':''} ${isSystemAdmin?'disabled':''}><i></i></label>
+        </div>
+        <div class="form-note">${ico.alert}<div>手机号和邮箱均可作为考生的登录账号，<b>至少填写其中一项</b>。${editing ? '' : '新账号的初始密码为 123456，创建后可在列表中为考生重置密码。'}</div></div>
+        <div class="form-foot"><button class="btn btn-ghost" data-cancel-student>取消</button><button class="btn btn-primary" data-save-student>${editing ? '保存修改' : '创建考生账号'}</button></div>
       </div></div>`;
     }
     /* ---------- 后台首页 ---------- */
@@ -1685,10 +1931,10 @@
 
       return `${welcomeBlock(dueSoon, notStarted)}
         <div class="stats">
-          <div class="stat"><span>在管学员</span><strong>${candidates.length}</strong><small>${departments.length} 个部门</small></div>
+          <div class="stat"><span>在管考生</span><strong>${candidates.length}</strong><small>${departments.length} 个部门</small></div>
           <div class="stat"><span>进行中测评</span><strong>${running.length}</strong><small>共 ${assessments.length} 个测评</small></div>
           <div class="stat"><span>整体完成率</span><strong>${overallPct}%</strong><small>${doneSeats}/${totalSeats} 人已全部完成</small></div>
-          <div class="stat"><span>已生成报告</span><strong>${reportCount}</strong><small>份个人测评报告</small></div>
+          <div class="stat"><span>已出成绩</span><strong>${reportCount}</strong><small>人次完成全部技能</small></div>
         </div>
         <div class="dash-cols">
           ${runningPanel(running)}
@@ -1700,18 +1946,18 @@
     function welcomeBlock(dueSoon, notStarted) {
       const todos = [
         dueSoon.length ? { icon:ico.clock, tone:'warn', text:`<b>${dueSoon.length}</b> 个测评将在 3 天内截止`, go:'assess' } : null,
-        notStarted ? { icon:ico.user, tone:'warn', text:`<b>${notStarted}</b> 名学员尚未开始作答`, go:'assess' } : null
+        notStarted ? { icon:ico.user, tone:'warn', text:`<b>${notStarted}</b> 名考生尚未开始作答`, go:'assess' } : null
       ].filter(Boolean);
       return `<section class="welcome">
         <div class="wc-main">
-          <h2>王老师，欢迎回来</h2>
+          <h2>陈管理员，欢迎回来</h2>
           <p>${ROOT_DEPT} · 今天是 2026 年 8 月 4 日，以下是需要你关注的事项</p>
           <div class="todo-row">${todos.map(t=>`<button class="todo ${t.tone}" data-admin-tab="assessments">${t.icon}<span>${t.text}</span></button>`).join('')}</div>
         </div>
         <div class="wc-actions">
           <button class="btn btn-primary" data-quick-create>${ico.plus} 创建测评</button>
-          <button class="btn btn-on-dark" data-quick-student>${ico.plus} 添加学员</button>
-          <button class="btn btn-on-dark" data-modal="import">批量导入学员</button>
+          <button class="btn btn-on-dark" data-quick-student>${ico.plus} 添加考生</button>
+          <button class="btn btn-on-dark" data-modal="import">批量导入考生</button>
         </div>
       </section>`;
     }
@@ -1723,7 +1969,7 @@
           const d = daysLeft(a.config.end), pct = assessPct(a), undone = a.candidateIds.length - assessDone(a);
           return `<div class="run-item" data-assess-detail="${a.id}">
             <div class="run-top"><b>${a.name}</b><span class="badge ${d<=3?'badge-orange':'badge-blue'}">${d<=0?'今日截止':`剩 ${d} 天`}</span></div>
-            <div class="run-meta">${ico.calendar}截止 ${a.config.end} · ${a.skillIds.length} 项技能 · ${a.candidateIds.length} 名学员 · <em>${undone} 人未完成</em></div>
+            <div class="run-meta">${ico.calendar}截止 ${a.config.end} · ${a.skillIds.length} 项技能 · ${a.candidateIds.length} 名考生 · <em>${undone} 人未完成</em></div>
             <div class="run-bar"><div class="bar-track ${pct===100?'full':''}"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>
           </div>`}).join('') : `<div class="empty-tip">当前没有进行中的测评</div>`}</div>
       </section>`;
@@ -1748,12 +1994,12 @@
     function recentPanel(records) {
       const list = [...records].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,5);
       return `<section class="panel"><div class="panel-head"><h2>最近提交动态</h2><span style="font-size:12px;color:var(--muted)">最新 5 条技能测评记录</span></div>
-        <div style="overflow:auto"><table><thead><tr><th>学员</th><th>部门</th><th>测评</th><th>技能</th><th>得分</th><th>等级</th><th>提交时间</th></tr></thead>
+        <div style="overflow:auto"><table><thead><tr><th>考生</th><th>部门</th><th>测评</th><th>技能</th><th>得分</th><th>等级</th><th>提交时间</th></tr></thead>
         <tbody>${list.map(r=>{const c=stuById(r.cid);return `<tr>
           <td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td>
           <td>${deptName(c.deptId)}</td><td>${r.assessName}</td><td>${skillName(r.skillId)}</td>
-          <td><b style="color:var(--blue)">${r.score}</b><small style="color:#cbd5e1">/300</small></td>
-          <td><span class="badge badge-blue">${levelOf(r.score)}</span></td><td>${r.at}</td>
+          <td><b style="color:var(--blue)">${r.score}</b><small style="color:#cbd5e1">/100</small></td>
+          <td><span class="badge badge-blue">${levelOf(r)}</span></td><td>${r.at}</td>
         </tr>`}).join('')}</tbody></table></div>
       </section>`;
     }
@@ -1761,6 +2007,7 @@
     function assessmentPage() {
       if (state.assessView === 'wizard') return wizardPage();
       if (state.assessView === 'detail') return assessDetailPage();
+      if (state.assessView === 'anomaly') return anomalyDetailPage();
       return assessListPage();
     }
 
@@ -1774,6 +2021,7 @@
       const dirty = q || state.assessFrom || state.assessTo || state.assessStatus !== '全部';
       return `<div class="filter-bar">
           <button class="btn btn-primary" data-new-assess>${ico.plus}创建测评</button>
+          <button class="btn btn-ghost" data-modal="importAssess">${ico.download}导入测评</button>
         </div>
         <div class="filter-row">
           <div class="fb-field"><label>测评名称</label><div class="search-box" style="width:220px">${ico.search}<input class="search" placeholder="搜索测评名称" value="${state.assessSearch}" data-assess-search></div></div>
@@ -1784,7 +2032,7 @@
         ${filtered.length?`<div class="assessment-grid">${filtered.map(a=>{const d=assessDone(a);return `<article class="assessment-card">
           <div class="card-top">
             <div><h3>${a.name}</h3>
-              <div class="card-meta"><span>${ico.users}${a.candidateIds.length} 名学员</span><span>${ico.grid}${a.skillIds.length} 项技能</span><span>${ico.calendar}创建于 ${a.createdAt || '—'}</span></div>
+              <div class="card-meta"><span>${ico.users}${a.candidateIds.length} 名考生</span><span>${ico.grid}${a.skillIds.length} 项技能</span><span>${ico.calendar}创建于 ${a.createdAt || '—'}</span></div>
             </div>
             <span class="badge ${a.status==='已完成'?'badge-gray':'badge-green'}">${a.status}</span>
           </div>
@@ -1799,7 +2047,7 @@
     }
 
     /* ---------- 创建测评向导 ---------- */
-    const WZ_STEPS = ['基本信息','选择技能','指派学员'];
+    const WZ_STEPS = ['基本信息','选择技能','指派考生'];
     function stepsBar() {
       const cur = state.wizardStep;
       return `<div class="wz-steps">${WZ_STEPS.map((label,i)=>{
@@ -1821,19 +2069,12 @@
 
     function step1Basic() {
       const d = state.draft, c = d.config;
-      return `<div class="wz-head"><h3 class="wz-title">填写测评基本信息</h3><p class="wz-sub">配置测评的开放时间、报告公布范围与防作弊监控规则</p></div>
+      return `<div class="wz-head"><h3 class="wz-title">填写测评基本信息</h3><p class="wz-sub">配置测评的开放时间、结果公布范围与防作弊监控规则</p></div>
         <div class="fm-row"><label><i class="req">*</i>测评名称</label><div class="fm-ctl"><div class="name-input"><input class="input" id="wz-name" maxlength="30" placeholder="请输入测评名称" value="${d.name}"><em id="wz-name-count">${d.name.length}/30</em></div></div></div>
         <div class="fm-row"><label><i class="req">*</i>测评起止时间</label><div class="fm-ctl"><div class="date-box">${ico.calendar}<input type="date" id="wz-start" value="${c.start}"><span>至</span><input type="date" id="wz-end" value="${c.end}"></div></div></div>
-        <div class="fm-row"><label><i class="req">*</i>答题设备</label><div class="fm-ctl">${rd('device','both',c.device,'电脑&手机')}${rd('device','pc',c.device,'仅电脑')}</div></div>
-        <div class="fm-row"><label><i class="req">*</i>个人报告是否公布</label><div class="fm-ctl">${rd('reportPublic','yes',c.reportPublic,'公布','（教师、受测人均可查看和下载测评报告）')}${rd('reportPublic','no',c.reportPublic,'不公布','（仅教师可查看和下载测评报告）')}</div></div>
-        <div class="fm-row"><label><i class="req">*</i>个人报告公布内容</label><div class="fm-ctl">${rd('reportContent','level',c.reportContent,'测评等级')}${rd('reportContent','weak',c.reportContent,'弱项技能点')}</div></div>
-        <div class="fm-row"><label><i class="req">*</i>测评结果是否公布</label><div class="fm-ctl">${rd('resultPublic','yes',c.resultPublic,'公布')}${rd('resultPublic','no',c.resultPublic,'不公布')}</div></div>
-        <div class="fm-row"><label><i class="req">*</i>测评结果公布内容</label><div class="fm-ctl">${rd('resultContent','level',c.resultContent,'测评等级')}${rd('resultContent','weak',c.resultContent,'弱项技能点')}</div></div>
-        <div class="fm-row"><label>技能成绩是否公布</label><div class="fm-ctl">${rd('skillScorePublic','yes',c.skillScorePublic,'公布')}${rd('skillScorePublic','no',c.skillScorePublic,'不公布')}</div></div>
-        <div class="fm-row"><label>切屏判定规则</label><div class="fm-ctl"><input type="checkbox" class="chk" id="wz-switch" ${c.switchRule?'checked':''}><span class="rule-text">切换到其他页面超过</span><input class="num-input" id="wz-sec" value="${c.switchSeconds}" ${c.switchRule?'':'disabled'}><span class="rule-text">秒后即判定有一次切屏行为；切屏超过</span><input class="num-input" id="wz-times" value="${c.switchTimes}" ${c.switchRule?'':'disabled'}><span class="rule-text">次会标识学员「测评异常」</span></div></div>
-        <div class="fm-row"><label>最多超时重测次数</label><div class="fm-ctl"><input class="num-input" id="wz-retake" value="${c.retake}"></div></div>
-        <div class="fm-row"><label>摄像头拍照监考</label><div class="fm-ctl">${rd('camera','on',c.camera,'开启')}${rd('camera','off',c.camera,'关闭')}</div></div>
-        <div class="fm-row"><label>手机行为监控</label><div class="fm-ctl"><label class="rd"><input type="checkbox" class="chk" id="wz-phone" ${c.phoneMonitor?'checked':''}><span>启用手机行为监控</span></label></div></div>`;
+        <div class="fm-row"><label><i class="req">*</i>测评结果是否公布</label><div class="fm-ctl">${rd('resultPublic','yes',c.resultPublic,'公布','（考生可在测评详情中看到各技能得分与等级）')}${rd('resultPublic','no',c.resultPublic,'不公布','（仅管理员可见，考生看不到分数）')}</div></div>
+        <div class="fm-row"><label>切屏判定规则</label><div class="fm-ctl"><input type="checkbox" class="chk" id="wz-switch" ${c.switchRule?'checked':''}><span class="rule-text">切换到其他页面超过</span><input class="num-input" id="wz-sec" value="${c.switchSeconds}" ${c.switchRule?'':'disabled'}><span class="rule-text">秒后即判定有一次切屏行为；切屏超过</span><input class="num-input" id="wz-times" value="${c.switchTimes}" ${c.switchRule?'':'disabled'}><span class="rule-text">次会标识考生「测评异常」</span></div></div>
+        <div class="fm-row"><label>摄像头拍照监考</label><div class="fm-ctl">${rd('camera','on',c.camera,'开启')}${rd('camera','off',c.camera,'关闭')}</div></div>`;
     }
 
     function step2Skills() {
@@ -1844,15 +2085,45 @@
       // 有搜索词时跨全部方向检索，方向 tab 暂时失效
       const list = q ? skills.filter(s=>[s.name,s.category].some(v=>v.includes(q))) : skills.filter(s=>s.category===active);
       return `<div class="wz-head"><h3 class="wz-title">选择测评技能</h3><p class="wz-sub">每项技能由 AI 自适应引擎独立出题、独立计分，可跨方向多选组合成一次测评</p></div>
-        <div class="pick-bar"><div class="search-box">${ico.search}<input class="search" placeholder="搜索全部技能" value="${state.skillSearch}" data-skill-search></div>
-          <button class="btn btn-ghost btn-sm" data-skill-all>${picked.length===skills.length?'清空选择':'全选技能'}</button>
-          <span class="count">已选 <b>${picked.length}</b> 项</span></div>
-        <div class="sub-tabs pick-tabs ${q?'muted':''}">${cats.map(c=>{
-          const on = skills.filter(s=>s.category===c && picked.includes(s.id)).length;
-          return `<button class="${!q&&active===c?'active':''}" data-skill-cat="${c}">${c}${on?`<i>已选 ${on}</i>`:''}</button>`;
-        }).join('')}</div>
-        ${q?`<p class="pick-hint">搜索结果跨全部岗位方向，共 ${list.length} 项${list.length?'，点击任一方向可退出搜索':''}</p>`:''}
-        ${list.length?`<div class="pick-grid">${list.map(s=>{const on=picked.includes(s.id);return `<div class="pick-card ${on?'on':''}" data-pick-skill="${s.id}"><span class="pick-tick">${ico.checkSm}</span><b>${s.name}</b>${q?`<span class="tagline">${s.category}</span>`:''}<span class="tagline alt">${kpCount(s.id)} 个知识点</span></div>`}).join('')}</div>`:`<div class="empty-tip">没有匹配「${q}」的技能</div>`}`;
+        <div class="pick-layout">
+          <div>
+            <div class="pick-bar"><div class="search-box">${ico.search}<input class="search" placeholder="搜索全部技能" value="${state.skillSearch}" data-skill-search></div>
+              <button class="btn btn-ghost btn-sm" data-skill-all>${picked.length===skills.length?'清空选择':'全选技能'}</button></div>
+            <div class="sub-tabs pick-tabs ${q?'muted':''}">${cats.map(c=>{
+              const on = skills.filter(s=>s.category===c && picked.includes(s.id)).length;
+              return `<button class="${!q&&active===c?'active':''}" data-skill-cat="${c}">${c}${on?`<i>已选 ${on}</i>`:''}</button>`;
+            }).join('')}</div>
+            ${q?`<p class="pick-hint">搜索结果跨全部技能分类，共 ${list.length} 项${list.length?'，点击任一分类可退出搜索':''}</p>`:''}
+            ${list.length?`<div class="pick-grid">${list.map(s=>skillPickCard(s, picked.includes(s.id), q)).join('')}</div>`:`<div class="empty-tip">没有匹配「${q}」的技能</div>`}
+          </div>
+          <aside class="picked-panel">
+            <div class="pp-head"><b>已选技能 (${picked.length})</b>${picked.length?`<button data-skill-clear>清空</button>`:''}</div>
+            <div class="pp-body">${picked.length
+              ? picked.map(id=>{const sk=skillOf(id);return `<div class="pp-row"><div><b>${sk.name}</b><small>${sk.category} · ${kpCount(id)} 个知识点</small></div><button class="x" data-pick-skill="${id}">×</button></div>`}).join('')
+              : `<div class="chosen-empty">还没有选择技能<br>从左侧卡片中点选</div>`}</div>
+            ${picked.length?`<p class="pp-note">考生需要逐项单独开考，共 ${picked.length} 场技能测评。</p>`:''}
+          </aside>
+        </div>`;
+    }
+
+    // 技能卡：知识点固定两行，超出折叠为「+N」，点击展开
+    function skillPickCard(s, on, q) {
+      const kps = knowledge[s.id] || [];
+      const open = state.kpOpen === s.id;
+      const shown = open ? kps : kps.slice(0, 4);
+      const rest = kps.length - shown.length;
+      return `<div class="pick-card ${on?'on':''}">
+        <div class="pc-main" data-pick-skill="${s.id}">
+          <span class="pick-tick">${ico.checkSm}</span>
+          <b>${s.name}</b>
+          ${q?`<span class="tagline">${s.category}</span>`:''}
+        </div>
+        <div class="kp-tags ${open?'open':''}">
+          ${shown.map(k=>`<em>${k}</em>`).join('')}
+          ${rest>0?`<button class="kp-more" data-kp-open="${s.id}">+${rest}</button>`:''}
+          ${open&&kps.length>4?`<button class="kp-more" data-kp-open="">收起</button>`:''}
+        </div>
+      </div>`;
     }
 
     function step3Assign() {
@@ -1864,31 +2135,30 @@
       const rows = list.slice((page-1)*size, page*size);
       const chosen = state.draft.candidateIds;
       const allOn = rows.length && rows.every(c=>chosen.includes(c.id));
-      return `<div class="wz-head"><h3 class="wz-title">指派学员</h3><p class="wz-sub">勾选需要参与本次测评的学员，也可通过批量指派粘贴名单快速添加</p></div>
+      return `<div class="wz-head"><h3 class="wz-title">指派考生</h3><p class="wz-sub">勾选需要参与本次测评的考生，也可通过批量指派粘贴名单快速添加</p></div>
         <div class="assign-layout">
           <div class="assign-list">
             <div class="assign-tools">
               <button class="btn btn-ghost btn-sm" data-modal="batch">批量指派</button>
               <select class="select" style="width:150px;padding:8px 10px" data-assign-dept><option value="all" ${state.assignDept==='all'?'selected':''}>全部部门</option>${departments.map(d=>`<option value="${d.id}" ${state.assignDept===d.id?'selected':''}>${d.name}</option>`).join('')}</select>
-              <div class="search-box" style="flex:1">${ico.search}<input class="search" placeholder="姓名 / 手机号 / 邮箱 / 学号" value="${state.assignSearch}" data-assign-search></div>
+              <div class="search-box" style="flex:1">${ico.search}<input class="search" placeholder="姓名 / 手机号 / 邮箱 / 学号工号" value="${state.assignSearch}" data-assign-search></div>
             </div>
             <table><thead><tr><th style="width:38px"><input type="checkbox" class="chk" data-assign-all ${allOn?'checked':''}></th><th>姓名</th><th>账号</th><th>部门</th></tr></thead>
-            <tbody>${rows.length?rows.map(c=>`<tr><td><input type="checkbox" class="chk" data-assign-one="${c.id}" ${chosen.includes(c.id)?'checked':''}></td><td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td><td>${c.email||c.account}</td><td>${deptName(c.deptId)}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;padding:36px;color:#94a3b8">没有匹配的学员</td></tr>`}</tbody></table>
+            <tbody>${rows.length?rows.map(c=>`<tr><td><input type="checkbox" class="chk" data-assign-one="${c.id}" ${chosen.includes(c.id)?'checked':''}></td><td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td><td>${c.email||c.account}</td><td>${deptName(c.deptId)}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;padding:36px;color:#94a3b8">没有匹配的考生</td></tr>`}</tbody></table>
             <div class="pager"><span>已选择 ${chosen.length} 条 / 共 ${list.length} 条</span><button data-assign-pager="prev" ${page===1?'disabled':''}>‹</button>${Array.from({length:pages},(_,i)=>`<button data-assign-pager="${i+1}" class="${page===i+1?'active':''}">${i+1}</button>`).join('')}<button data-assign-pager="next" ${page===pages?'disabled':''}>›</button></div>
           </div>
           <aside class="chosen">
-            <div class="chosen-head"><b>本次指派已选学员 (${chosen.length})</b>${chosen.length?`<button data-assign-clear>清空</button>`:''}</div>
-            <div class="chosen-body">${chosen.length?chosen.map(id=>{const c=stuById(id);return `<div class="chosen-row"><span class="avatar">${c.name[0]}</span><b>${c.name}</b><small>${deptName(c.deptId)}</small><button class="x" data-assign-remove="${id}">×</button></div>`}).join(''):`<div class="chosen-empty">暂未选择学员<br>从左侧勾选或使用批量指派</div>`}</div>
+            <div class="chosen-head"><b>本次指派已选考生 (${chosen.length})</b>${chosen.length?`<button data-assign-clear>清空</button>`:''}</div>
+            <div class="chosen-body">${chosen.length?chosen.map(id=>{const c=stuById(id);return `<div class="chosen-row"><span class="avatar">${c.name[0]}</span><b>${c.name}</b><small>${deptName(c.deptId)}</small><button class="x" data-assign-remove="${id}">×</button></div>`}).join(''):`<div class="chosen-empty">暂未选择考生<br>从左侧勾选或使用批量指派</div>`}</div>
           </aside>
         </div>`;
     }
 
-    /* ---------- 测评详情：进度 / 技能成绩 双 Tab ---------- */
+    /* ---------- 测评详情：进度与技能成绩合并宽表 ---------- */
     function assessDetailPage() {
       const a = assessById(state.currentAssessId);
       if (!a) return `<div class="empty-tip">测评不存在</div>`;
       const total = a.candidateIds.length, done = assessDone(a);
-      const isScores = state.detailTab === 'scores';
       return `<button class="crumb" data-assess-back>${ico.arrowLeft} 返回测评列表</button>
         <div class="ad-hero">
           <h2>${a.name}</h2>
@@ -1900,59 +2170,83 @@
         </div>
         <section class="panel">
           <div class="panel-head">
-            <div class="sub-tabs">
-              <button class="${isScores?'':'active'}" data-detail-tab="progress">测评进度</button>
-              <button class="${isScores?'active':''}" data-detail-tab="scores">技能成绩</button>
-            </div>
+            <div><b>考生进度与成绩</b><span style="font-size:12px;color:var(--muted);margin-left:8px">${a.skillIds.length} 项技能 · 每项独立计分</span></div>
             <div class="toolbar">
-              <div class="search-box" style="width:230px">${ico.search}<input class="search" placeholder="输入姓名、账号进行查找" value="${state.detailSearch}" data-detail-search></div>
-              ${isScores
-                ? `<button class="btn btn-ghost btn-sm" data-export>导出 Excel</button>`
-                : `<button class="btn btn-primary btn-sm" data-detail-add="${a.id}">+ 添加学员</button>`}
-              <button class="btn btn-ghost btn-sm" data-toast="「${a.name}」部门报告已导出（原型演示）">${ico.download} 导出部门报告</button>
+              <div class="search-box" style="width:280px">${ico.search}<input class="search" placeholder="姓名 / 学号工号 / 手机号 / 邮箱" value="${state.detailSearch}" data-detail-search></div>
+              <button class="btn btn-ghost btn-sm" data-toast="「${a.name}」结果列表已导出为 Excel（原型演示）">${ico.download} 导出结果</button>
+              <button class="btn btn-primary btn-sm" data-detail-add="${a.id}">+ 添加考生</button>
             </div>
           </div>
-          ${isScores ? detailScoresTable(a) : detailProgressTable(a)}
+          ${detailTable(a)}
         </section>`;
     }
 
     function detailRows(a) {
       const q = state.detailSearch.trim();
-      return a.candidateIds.map(stuById).filter(c=>!q||[c.name,c.account,c.email].some(v=>(v||'').includes(q)));
+      return a.candidateIds.map(stuById).filter(c=>!q||[c.name,c.account,c.phone,c.email].some(v=>(v||'').includes(q)));
     }
 
-    function detailProgressTable(a) {
+    function detailTable(a) {
       const rows = detailRows(a);
-      return `<div style="overflow:auto"><table><thead><tr><th>姓名</th><th>账号</th><th>部门</th><th style="width:180px">测评进度</th><th>完成时间</th><th style="width:170px">操作</th></tr></thead>
+      const cols = a.skillIds.length + 6;
+      return `<div class="wide-table"><table>
+        <thead><tr>
+          <th class="sticky-c">姓名</th><th>部门</th><th style="width:150px">完成进度</th><th style="width:90px">异常次数</th>
+          ${a.skillIds.map(id=>`<th class="sk-col">${skillName(id)}</th>`).join('')}
+          <th style="width:140px">完成时间</th><th style="width:80px">操作</th>
+        </tr></thead>
         <tbody>${rows.length?rows.map(c=>{const n=progDone(a,c.id), full=progFull(a,c.id);return `<tr>
-          <td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td>
-          <td>${c.email||c.account}</td><td>${deptName(c.deptId)}</td>
-          <td><div class="mini-prog"><div class="bar-track ${full?'full':''}" style="width:90px"><i style="width:${n/a.skillIds.length*100}%"></i></div><span>${n}/${a.skillIds.length}</span></div></td>
+          <td class="sticky-c"><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td>
+          <td>${deptName(c.deptId)}</td>
+          <td><div class="mini-prog"><div class="bar-track ${full?'full':''}" style="width:80px"><i style="width:${n/a.skillIds.length*100}%"></i></div><span>${n}/${a.skillIds.length}</span></div></td>
+          <td>${anomaliesOf(a.id,c.id).length?`<button class="anomaly-link" data-anomaly-detail="${a.id}|${c.id}">${anomaliesOf(a.id,c.id).length} 次</button>`:'<span class="anomaly-zero">0 次</span>'}</td>
+          ${a.skillIds.map(id=>{const v=progOf(a,c.id)[id];return `<td>${v?`<div class="sc-cell"><b>${v.score}</b><span>${levelOf(v)}</span></div>`:`<span style="color:#cbd5e1">未测</span>`}</td>`}).join('')}
           <td>${full?progAt(a,c.id):'--'}</td>
-          <td><div class="actions"><button class="link-btn" data-detail-remove="${a.id}|${c.id}">移除</button>${full?`<button class="link-btn" data-toast="已打开 ${c.name} 的个人报告（原型演示）">查看报告</button><button class="link-btn" data-toast="${c.name} 的个人报告已导出为 PDF（原型演示）">下载</button>`:''}</div></td>
-        </tr>`}).join(''):`<tr><td colspan="6" style="text-align:center;padding:40px;color:#94a3b8">暂无学员</td></tr>`}</tbody></table></div>`;
+          <td><button class="link-btn" data-detail-remove="${a.id}|${c.id}">移除</button></td>
+        </tr>`}).join(''):`<tr><td colspan="${cols}" style="text-align:center;padding:40px;color:#94a3b8">暂无考生</td></tr>`}</tbody>
+        </table></div>
+        <p class="detail-note">每项技能独立计分，满分 100 分，按 6 级标准量表定级；不同技能之间不做平均，也不合成总分。</p>`;
     }
 
-    function detailScoresTable(a) {
-      const rows = detailRows(a);
-      return `<div style="overflow:auto"><table><thead><tr><th>姓名</th><th>部门</th>${a.skillIds.map(id=>`<th>${skillName(id)}</th>`).join('')}<th>已测技能</th></tr></thead>
-        <tbody>${rows.length?rows.map(c=>{const n=progDone(a,c.id);return `<tr>
-          <td><div class="stu-cell"><span class="avatar">${c.name[0]}</span><b>${c.name}</b></div></td>
-          <td>${deptName(c.deptId)}</td>
-          ${a.skillIds.map(id=>{const v=progOf(a,c.id)[id];return `<td>${v?`<div class="sc-cell"><b>${v.score}</b><span>${levelOf(v.score)}</span></div>`:`<span style="color:#cbd5e1">未测</span>`}</td>`}).join('')}
-          <td><div class="sc-cell strong"><b>${n}/${a.skillIds.length}</b><span>${n===a.skillIds.length?'已完成':'进行中'}</span></div></td>
-        </tr>`}).join(''):`<tr><td colspan="${a.skillIds.length+3}" style="text-align:center;padding:40px;color:#94a3b8">暂无学员</td></tr>`}</tbody>
-        </table></div>
-        <p class="detail-note">每项技能独立计分，满分 300 分，按 6 级标准量表定级；不同技能之间不做平均，也不合成总分。</p>`;
+    function anomalyDetailPage() {
+      const a=assessById(state.currentAssessId), c=stuById(state.currentAnomalyCandidateId);
+      if(!a||!c)return '<div class="empty-tip">异常记录不存在</div>';
+      const all=anomaliesOf(a.id,c.id).sort((x,y)=>y.at.localeCompare(x.at));
+      const filtered=all.filter(e=>(state.anomalySkill==='all'||e.skillId===state.anomalySkill)&&(state.anomalyType==='all'||e.type===state.anomalyType));
+      const skillIds=[...new Set(all.map(e=>e.skillId))];
+      const screenCount=all.filter(e=>e.type==='切屏异常').length;
+      const cameraCount=all.filter(e=>e.type==='摄像头异常').length;
+      return `<button class="crumb" data-anomaly-back>${ico.arrowLeft} 返回测评详情</button>
+        <div class="ad-hero">
+          <div class="anomaly-profile"><span class="avatar">${c.name[0]}</span><div><b>${c.name}</b><span>${deptName(c.deptId)} · ${a.name}</span></div></div>
+          <div style="flex:1"></div>
+          <div class="ad-stat"><b>${all.length}</b><span>异常总数</span></div>
+          <div class="ad-stat"><b>${screenCount}</b><span>切屏异常</span></div>
+          <div class="ad-stat"><b>${cameraCount}</b><span>摄像头异常</span></div>
+          <div class="ad-stat on"><b style="font-size:16px">${all[0]?.at.slice(0,10)||'--'}</b><span>最近异常</span></div>
+        </div>
+        <div class="anomaly-tools">
+          <select class="select" data-anomaly-skill><option value="all">全部技能</option>${skillIds.map(id=>`<option value="${id}" ${state.anomalySkill===id?'selected':''}>${skillName(id)}</option>`).join('')}</select>
+          <select class="select" data-anomaly-type><option value="all">全部异常类型</option><option ${state.anomalyType==='切屏异常'?'selected':''}>切屏异常</option><option ${state.anomalyType==='摄像头异常'?'selected':''}>摄像头异常</option></select>
+          <span style="margin-left:auto;color:var(--n400);font-size:12px">系统检测结果仅作为风险参考，不直接判定作弊</span>
+        </div>
+        ${filtered.length?skillIds.map(sid=>{
+          const rows=filtered.filter(e=>e.skillId===sid);if(!rows.length)return '';
+          return `<section class="evidence-group"><div class="evidence-group-head"><h3>${skillName(sid)}</h3><span class="badge badge-orange">${rows.length} 次异常</span></div>
+            <div class="evidence-list">${rows.map(e=>`<div class="evidence-row">
+              <button class="evidence-thumb ${e.evidence}" data-evidence="${e.id}" title="点击查看大图"></button>
+              <div class="evidence-main"><h4><span class="badge ${e.type==='切屏异常'?'badge-orange':'badge-red'}">${e.type}</span></h4><p>${e.desc}</p><span>发生于第 ${e.question} 题 · 点击截图可查看大图</span></div>
+              <div class="evidence-time"><b>${e.at.slice(11)}</b><span>${e.at.slice(0,10)}</span></div>
+            </div>`).join('')}</div></section>`;
+        }).join(''):'<div class="empty-tip">当前筛选条件下没有异常记录</div>'}`;
     }
 
     function studentShell() {
-      const inTaskFlow = ['tasks','detail','skillResult','report'].includes(state.studentPage);
+      const inTaskFlow = ['tasks','detail'].includes(state.studentPage);
       const inner = state.studentPage === 'detail' ? taskDetailPage()
-        : state.studentPage === 'skillResult' ? skillResultPage()
-        : state.studentPage === 'report' ? reportPage()
         : state.studentPage === 'profile' ? profilePage()
         : taskListPage();
+      const me = candidates[0];
       return `<div class="stu">
         <header class="stu-topbar">
           ${brand()}
@@ -1961,8 +2255,8 @@
             <button data-stu-nav="profile" class="${state.studentPage==='profile'?'active':''}">能力档案</button>
           </nav>
           <div class="stu-user">
-            <span class="avatar">林</span>
-            <div><b>林晓宇</b><span>计算机 2301 · 2023010812</span></div>
+            <span class="avatar">${me.name[0]}</span>
+            <div><b>${me.name}</b><span>${TENANT}</span></div>
             <button class="stu-logout" data-page="home">退出</button>
           </div>
         </header>
@@ -1970,62 +2264,95 @@
       </div>`;
     }
 
+    const assignedTasks = () => studentTasks.filter(t => t.source === 'assigned');
+    const publicTasks = () => studentTasks.filter(t => t.source === 'public' && publicCatalog.some(x=>x.id===t.id&&x.status==='已上架'));
+
     function taskListPage() {
-      const total = studentTasks.reduce((n,t)=>n+t.skills.length,0);
-      const done = studentTasks.reduce((n,t)=>n+doneSkills(t).length,0);
-      const pct = Math.round(done/total*100);
-      const pending = studentTasks.filter(t=>!isTaskDone(t));
+      const mine = assignedTasks();
+      const open = hasOrdinaryRight() ? publicTasks() : [];
+      const total = mine.reduce((n,t)=>n+t.skills.length,0);
+      const done = mine.reduce((n,t)=>n+doneSkills(t).length,0);
+      const pct = total ? Math.round(done/total*100) : 0;
+      const pending = mine.filter(t=>!isTaskDone(t));
       const next = pending[0];
       const nextSkill = next && next.skills.find(s=>s.status!=='done');
+      const mineTodo = pending, mineDone = mine.filter(isTaskDone);
+      const publicTodo = open.filter(t=>!isTaskDone(t)), publicDone = open.filter(isTaskDone);
+      const mineList = state.taskTab === 'done' ? mineDone : mineTodo;
+      const publicList = state.taskTab === 'done' ? publicDone : publicTodo;
+      const todoCount = mineTodo.length + publicTodo.length;
+      const doneCount = mineDone.length + publicDone.length;
       return `<section class="stu-banner">
         <div>
-          <h2>下午好，林晓宇</h2>
+          <h2>下午好，${candidates[0].name}</h2>
           <p>${next
             ? `你还有 ${pending.length} 个测评未完成，下一项待测技能是「${skillName(nextSkill.skillId)}」（${next.name}）。每项技能需单独开考。`
-            : '你已完成全部测评任务，可以查看各份测评的完整报告了。'}</p>
+            : '分配给你的测评已全部完成，可以继续参加下方的公开测评。'}</p>
           ${next
             ? `<button class="btn" data-open-task="${next.id}">${ico.play} 继续测评</button>`
-            : `<button class="btn" data-stu-nav="profile">查看能力档案</button>`}
+            : `<button class="btn" data-scroll-public>查看公开测评</button>`}
         </div>
         <div class="ring" style="background:conic-gradient(#60a5fa ${pct}%, rgba(255,255,255,.16) ${pct}%)">
           <div class="ring-inner"><div><b>${pct}%</b><span>技能完成度</span></div></div>
         </div>
       </section>
-      <div class="stu-head"><h3>测评任务</h3><span>共 ${studentTasks.length} 个测评 · ${done}/${total} 项技能已完成</span></div>
-      <div class="task-list">${studentTasks.map(taskCard).join('')}</div>`;
+      <div class="sub-tabs stu-tabs">
+        <button class="${state.taskTab==='todo'?'active':''}" data-task-tab="todo">未完成${todoCount?` <i>${todoCount}</i>`:''}</button>
+        <button class="${state.taskTab==='done'?'active':''}" data-task-tab="done">已完成${doneCount?` <i>${doneCount}</i>`:''}</button>
+      </div>
+      <section class="task-group">
+        <div class="task-group-head"><h3>我的测评</h3><span class="task-source">${ico.user} 企业指派</span></div>
+        ${mineList.length
+          ? `<div class="task-list">${mineList.map(taskCard).join('')}</div>`
+          : `<div class="empty-tip">${state.taskTab==='done'?'还没有已完成的指派测评':'没有待完成的指派测评'}</div>`}
+      </section>
+      <section class="task-group" id="student-public-assess">
+        <div class="task-group-head"><h3>公开测评</h3><span class="task-source is-public">${ico.target2} 平台开放</span></div>
+        ${hasOrdinaryRight()
+          ? publicList.length
+            ? `<div class="task-list">${publicList.map(taskCard).join('')}</div>`
+            : `<div class="empty-tip">${state.taskTab==='done'?'还没有已完成的公开测评':'没有待完成的公开测评'}</div>`
+          : `<div class="empty-tip">当前账号未开通普通权益，暂不可参加公开测评</div>`}
+      </section>`;
+    }
+
+    function rightsGuard(module) {
+      return `<div class="report-cta"><div><b>暂不可使用${module}</b><p>当前账号未开通普通权益，请联系企业管理员确认权益状态。</p></div><button class="btn btn-ghost" data-stu-nav="tasks">返回我的测评</button></div>`;
     }
 
     function taskCard(t) {
       const done = doneSkills(t).length, total = t.skills.length, full = done === total;
+      const isPublic = t.source === 'public';
+      const visible = scoreVisible(t), times = isPublic ? publicHistory(t).length : 0;
       return `<article class="task-card" data-open-task="${t.id}">
         <div class="task-top">
           <div>
             <h4>${t.name}</h4>
             <div class="task-sub">
-              <em>${ico.user}${t.teacher}</em>
-              <em>${ico.calendar}截止 ${t.deadline}</em>
+              ${isPublic
+                ? `<em>${ico.users}平台公开 · ${times ? `已完成 ${times} 次` : '自主参加'}</em>`
+                : `<em>${ico.calendar}截止 ${t.deadline}</em>`}
               <em>${ico.list}${total} 项技能 · ${t.skills.reduce((n,s)=>n+kpCount(s.skillId),0)} 个知识点</em>
             </div>
           </div>
           <span class="badge ${full?'badge-green':'badge-orange'}">${full?'已完成':'进行中'}</span>
         </div>
-        <div class="skill-dots">${t.skills.map(s=>`<span class="sdot ${s.status==='done'?'done':''}"><i></i>${skillName(s.skillId)}${s.status==='done'?` <b>${s.score}</b>`:''}</span>`).join('')}</div>
+        <div class="skill-dots">${t.skills.map(s=>`<span class="sdot ${s.status==='done'?'done':''}"><i></i>${skillName(s.skillId)}${s.status==='done'&&visible?` <b>${s.score}</b>`:''}</span>`).join('')}</div>
         <div class="task-foot">
           <div class="bar">
             <div class="bar-label"><span>技能测评进度</span><span>${done}/${total}</span></div>
             <div class="bar-track ${full?'full':''}"><i style="width:${done/total*100}%"></i></div>
           </div>
-          ${full
-            ? `<button class="btn btn-primary" data-open-report="${t.id}">查看测评报告 ${ico.arrowRight}</button>`
-            : `<button class="btn btn-primary" data-open-task="${t.id}">进入测评 ${ico.arrowRight}</button>`}
+          <button class="btn btn-primary" data-open-task="${t.id}">${full?(isPublic?'查看 / 再测':'查看详情'):'进入测评'} ${ico.arrowRight}</button>
         </div>
       </article>`;
     }
 
     function taskDetailPage() {
       const t = taskById(state.currentTaskId);
+      const isPublic = t.source === 'public';
       const done = doneSkills(t), total = t.skills.length, full = done.length === total;
-      const best = done.length ? done.reduce((a,b)=>a.score>=b.score?a:b) : null;
+      const visible = scoreVisible(t), history = isPublic ? publicHistory(t) : [];
       return `<button class="crumb" data-stu-nav="tasks">${ico.arrowLeft} 返回我的测评</button>
       <div class="stu-split s32">
         <aside class="sticky-col">
@@ -2034,25 +2361,25 @@
               <span class="badge ${full?'badge-green':'badge-orange'}">${full?'已完成':`还剩 ${total-done.length} 项`}</span>
               <h2>${t.name}</h2>
               <div class="task-sub">
-                <em>${ico.user}${t.teacher}</em>
-                <em>${ico.calendar}分配于 ${t.assignedAt}</em>
-                <em>${ico.clock}截止 ${t.deadline}</em>
+                ${isPublic
+                  ? `<em>${ico.users}平台公开测评</em><em>${ico.clock}不限截止时间</em>`
+                  : `<em>${ico.calendar}分配于 ${t.assignedAt}</em><em>${ico.clock}截止 ${t.deadline}</em>`}
               </div>
             </div>
             <div class="detail-metrics">
               <div class="metric"><span>包含技能</span><b>${total} 项</b></div>
               <div class="metric"><span>已完成</span><b>${done.length} 项</b></div>
               <div class="metric"><span>覆盖知识点</span><b>${t.skills.reduce((n,s)=>n+kpCount(s.skillId),0)} 个</b></div>
-              <div class="metric"><span>最高分技能</span><b style="font-size:17px">${best ? `${skillName(best.skillId)} <small style="font-size:13px;color:#cbd5e1;font-weight:500">${best.score}</small>` : '--'}</b></div>
+              <div class="metric"><span>待完成技能</span><b>${total-done.length} 项</b></div>
             </div>
+            ${isPublic&&full?`<button class="btn btn-primary" style="width:100%;margin-top:16px" data-public-restart="${t.id}">再次参加测评</button>`:''}
           </div>
-          ${full
-            ? `<div class="report-cta"><div><b>本次测评报告已生成</b><p>包含 ${total} 项技能得分、能力解读与可胜任方向匹配</p></div><button class="btn btn-primary btn-lg" data-open-report="${t.id}">${ico.book} 查看测评报告</button></div>`
-            : `<div class="report-cta"><div><b>测评报告未解锁</b><p>完成全部 ${total} 项技能测评后，将自动生成这份测评的完整报告</p></div><button class="btn" disabled>${ico.book} 查看测评报告</button></div>`}
         </aside>
         <div>
           <div class="stu-head"><h3>技能测评入口</h3><span>每项技能单独计分、单独开考</span></div>
           <div class="skill-rows">${t.skills.map(s=>skillRow(t,s)).join('')}</div>
+          ${!visible?`<div class="import-note" style="margin-top:14px">本次测评结果暂未公布。已完成的技能仅显示提交状态，分数不会进入能力档案；管理员仍可在后台查看记录。</div>`:''}
+          ${isPublic&&history.length?`<div class="attempt-panel"><h3>历次参加记录 · ${history.length} 次</h3>${history.map((a,i)=>`<div class="attempt-row"><time>第 ${history.length-i} 次<br>${(a.completedAt||'').slice(0,16)}</time><div class="attempt-scores">${a.skills.map(s=>`<span>${skillName(s.skillId)} <b>${s.score}</b> · ${levelOf(s)}</span>`).join('')}</div></div>`).join('')}</div>`:''}
         </div>
       </div>`;
     }
@@ -2060,6 +2387,7 @@
     function skillRow(t, s) {
       const sk = skillOf(s.skillId);
       const isDone = s.status === 'done';
+      const visible = scoreVisible(t);
       return `<div class="skill-row ${isDone?'is-done':''}">
         <div class="sr-icon">${isDone?ico.check:ico.target}</div>
         <div class="sr-main">
@@ -2072,10 +2400,10 @@
           </div>
         </div>
         <div class="sr-score">${isDone
-          ? `<b>${s.score}<small>/300</small></b><em>${levelOf(s.score)}</em>`
+          ? visible ? `<b>${s.score}<small>/100</small></b><em>${levelOf(s)}</em>` : `<span class="sr-wait">结果未公布</span>`
           : `<span class="sr-wait">待测评</span>`}</div>
         ${isDone
-          ? `<button class="btn btn-ghost" data-skill-result="${t.id}|${s.skillId}">查看结果</button>`
+          ? `<span class="sr-done-tag">${ico.checkSm} 已完成</span>`
           : `<button class="btn btn-primary" data-start-check="${t.id}|${s.skillId}">开始测评 ${ico.arrowRight}</button>`}
       </div>`;
     }
@@ -2113,140 +2441,48 @@
       </div></div>`;
     }
 
-    function skillResultPage() {
-      const t = taskById(state.currentTaskId);
-      const s = t.skills.find(x=>x.skillId===state.currentSkillId);
-      const rest = t.skills.filter(x=>x.status!=='done');
-      return `<button class="crumb" data-open-task="${t.id}">${ico.arrowLeft} 返回测评详情</button>
-      <div class="result-hero wide">
-          <div class="rh-main">
-            <span class="tag">${ico.checkSm} 本项技能测评已完成</span>
-            <div class="big-score">${s.score}<small>/300</small></div>
-            <h2>${skillName(s.skillId)} · ${levelOf(s.score)}</h2>
-            ${levelScale(s.score)}
-            <p>提交于 ${s.submittedAt} · 自适应出题共 ${s.questions} 题 · 全程监控未发现异常</p>
-          </div>
-          <div class="rh-side">
-            <div class="result-actions">
-              ${rest.length
-                ? `<button class="btn btn-primary btn-lg" data-start-check="${t.id}|${rest[0].skillId}">继续测评「${skillName(rest[0].skillId)}」</button>
-                   <span class="act-note">本测评还剩 ${rest.length} 项技能未完成</span>`
-                : `<button class="btn btn-primary btn-lg" data-open-report="${t.id}">${ico.book} 查看测评报告</button>
-                   <span class="act-note">本测评全部技能已完成，报告已解锁</span>`}
-            </div>
-          </div>
-      </div>`;
-    }
-
-    // 6 级量表刻度条，高亮当前等级
-    function levelScale(score) {
-      const cur = levelOf(score);
-      return `<div class="lv-scale">${LEVELS.slice().reverse().map(l=>`<em class="${l.name===cur?'on':''}"><i></i>${l.name}</em>`).join('')}</div>`;
-    }
-
-    function reportPage() {
-      const t = taskById(state.currentTaskId);
-      const done = doneSkills(t);
-      const best = done.reduce((a,b)=>a.score>=b.score?a:b);
-      const weak = done.reduce((a,b)=>a.score<=b.score?a:b);
-      return `<button class="crumb" data-open-task="${t.id}">${ico.arrowLeft} 返回测评详情</button>
-      <div class="report-grid">
-        <div class="rep-card rep-hero">
-          <div>
-            <h2>${t.name} · 测评报告</h2>
-            <p>${t.teacher} · 共 ${t.skills.length} 项技能 · 报告生成于 2026-08-04</p>
-          </div>
-          <div class="rep-level">
-            <b>已完成 ${done.length} 项技能测评</b>
-            <span>相对优势：${skillName(best.skillId)} ${best.score}/300 · ${levelOf(best.score)}　|　待强化：${skillName(weak.skillId)} ${weak.score}/300 · ${levelOf(weak.score)}</span>
-            <span class="rep-level-note">各技能独立计分并按 6 级量表分别定级，不同技能之间不做平均，也不合成总分</span>
-          </div>
-        </div>
-        <div class="stu-split s50">
-          <div class="col-stack">
-            <div class="rep-card">
-              <h3>${ico.chart} 各技能得分<small style="font-weight:400;color:#94a3b8;font-size:13px;margin-left:8px">满分 300 分</small></h3>
-              <div class="chart">${done.map(s=>`<div class="chart-row"><span>${skillName(s.skillId)}</span><div class="chart-bar"><i style="width:${pctOf(s.score)}%"></i></div><div class="chart-val"><b>${s.score}</b>${levelOf(s.score)}</div></div>`).join('')}</div>
-            </div>
-            ${detailCard(done)}
-          </div>
-          <div class="col-stack">
-            <div class="rep-card">
-              <h3>${ico.target} 能力解读</h3>
-              <div class="insight">
-                <div class="good"><span>相对优势</span><b>${skillName(best.skillId)} ${best.score}/300</b><p>该技能达到「${levelOf(best.score)}」水平，可作为个人能力标签对外呈现。</p></div>
-                <div class="weak"><span>待提升项</span><b>${skillName(weak.skillId)} ${weak.score}/300</b><p>该技能为本次测评中相对薄弱项，建议优先安排专项巩固后再参加下一轮测评。</p></div>
-              </div>
-            </div>
-            ${directionCard(done)}
-          </div>
-        </div>
-        <div class="rep-actions">
-          <button class="btn btn-primary btn-lg" data-toast="报告已导出为 PDF（原型演示）">${ico.download} 导出 PDF 报告</button>
-          <button class="btn btn-ghost btn-lg" data-stu-nav="profile">${ico.chart} 查看能力档案</button>
-        </div>
-      </div>`;
-    }
-
-    function detailCard(done) {
-      return `<div class="rep-card">
-        <h3>${ico.list} 技能测评明细</h3>
-        <table class="rep-table">
-          <thead><tr><th>技能</th><th>自适应题量</th><th>提交时间</th><th class="ta-r">得分</th><th class="ta-r">等级</th></tr></thead>
-          <tbody>${done.map(s=>`<tr>
-            <td><b>${skillName(s.skillId)}</b></td>
-            <td>${s.questions} 题</td>
-            <td>${s.submittedAt}</td>
-            <td class="ta-r"><strong>${s.score}</strong><small>/300</small></td>
-            <td class="ta-r"><em class="lv-tag">${levelOf(s.score)}</em></td>
-          </tr>`).join('')}</tbody>
-        </table>
-      </div>`;
-    }
-
-    function directionCard(done) {
-      const dirs = [...new Set(done.map(s => skillById(s.skillId)?.category).filter(Boolean))]
-        .map(cat => {
-          const all = skills.filter(x => x.category === cat);
-          const hit = done.filter(s => s.score >= MASTERY && skillById(s.skillId)?.category === cat);
-          const gap = all.filter(x => !hit.some(h => h.skillId === x.id));
-          return { cat, total: all.length, hit: hit.length, gap, pct: Math.round(hit.length / all.length * 100) };
-        }).sort((a, b) => b.pct - a.pct);
-      return `<div class="rep-card">
-        <h3>${ico.grid} 可胜任方向匹配</h3>
-        <p class="report-note" style="margin:0 0 16px">按岗位方向统计本次达到「掌握」及以上的技能，方向内其余技能即为当前能力缺口。</p>
-        <div class="dir-list">${dirs.map(d=>`<div class="dir">
-          <div class="dir-head"><b>${d.cat}</b><span><i>${d.hit}</i>/${d.total} 项达到掌握</span></div>
-          <div class="bar-track ${d.pct===100?'full':''}"><i style="width:${d.pct}%"></i></div>
-          ${d.gap.length
-            ? `<div class="dir-gap"><span>待补齐</span>${d.gap.map(g=>`<em>${g.name}</em>`).join('')}</div>`
-            : `<div class="dir-gap done">${ico.checkSm}该方向技能已全部达到掌握</div>`}
-        </div>`).join('')}</div>
-      </div>`;
-    }
-
     function profilePage() {
-      const records = {};
-      studentTasks.forEach(t => t.skills.forEach(s => {
-        if (s.status !== 'done') return;
-        (records[s.skillId] = records[s.skillId] || []).push({ score: s.score, submittedAt: s.submittedAt, task: t.name });
-      }));
+      if (!hasOrdinaryRight()) return rightsGuard('能力档案');
+      const collectRecords = sourceKey => {
+        const out={};
+        const pushSkills = (t, list, source, attemptLabel='') => list.forEach(s => {
+          if (s.status !== 'done' || !scoreVisible(t)) return;
+          (out[s.skillId] = out[s.skillId] || []).push({
+            ...s, task:t.name, source, attemptLabel,
+            submittedAt:s.submittedAt || ''
+          });
+        });
+        studentTasks.filter(t=>t.source===sourceKey).forEach(t => {
+          pushSkills(t,t.skills,sourceKey==='public'?'公开测评':'企业指派');
+          if(sourceKey==='public')(t.attempts||[]).forEach((a,i)=>pushSkills(t,a.skills,'公开测评',`历史第 ${i+1} 次`));
+        });
+        return out;
+      };
+      const assignedRecords=collectRecords('assigned');
+      const publicRecords=collectRecords('public');
+      const isPublic=state.profileSource==='public';
+      const records=isPublic?publicRecords:assignedRecords;
+      const sourceName=isPublic?'公开测评':'企业指派';
       const measuredIds = Object.keys(records);
-      if (!measuredIds.length) {
-        return `<div class="stu-head"><h3>能力档案</h3></div><div class="report-cta"><div><b>能力档案还是空白</b><p>完成任意一项技能测评后，这里会生成你的跨测评能力坐标</p></div><button class="btn btn-primary" data-stu-nav="tasks">去完成第一项技能测评</button></div>`;
-      }
-      const latestOf = id => records[id].slice().sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt))[0];
-      const solid = measuredIds.filter(id=>latestOf(id).score>=210).length;
-      const catCount = new Set(measuredIds.map(id=>skillOf(id).category)).size;
-      const lastDate = measuredIds.map(id=>latestOf(id).submittedAt).sort().reverse()[0].slice(0,10);
       const cats = [...new Set(skills.map(s=>s.category))];
-      return `<div class="stu-head"><h3>能力档案</h3><span>跨测评聚合的技能坐标 · 各技能取最近一次测评分</span></div>
-      <div class="prof-summary">
-        <div class="metric"><span>已测评技能</span><b>${measuredIds.length} <small style="font-size:14px;color:#cbd5e1;font-weight:500">/ ${skills.length}</small></b></div>
-        <div class="metric"><span>覆盖岗位分类</span><b>${catCount} <small style="font-size:14px;color:#cbd5e1;font-weight:500">/ ${cats.length}</small></b></div>
+      const tabs=`<div class="sub-tabs stu-tabs" style="margin-bottom:22px">
+        <button class="${!isPublic?'active':''}" data-profile-source="assigned">企业指派${Object.keys(assignedRecords).length?` <i>${Object.keys(assignedRecords).length}</i>`:''}</button>
+        <button class="${isPublic?'active':''}" data-profile-source="public">公开测评${Object.keys(publicRecords).length?` <i>${Object.keys(publicRecords).length}</i>`:''}</button>
+      </div>`;
+      const latestOf = id => records[id].slice().sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt))[0];
+      const solid = measuredIds.filter(id=>latestOf(id).rawScore>=MASTERY_RAW).length;
+      const catCount = new Set(measuredIds.map(id=>skillOf(id).category)).size;
+      const lastDate = measuredIds.length ? measuredIds.map(id=>latestOf(id).submittedAt).sort().reverse()[0].slice(0,10) : '--';
+      const summary=`<div class="prof-summary">
+        <div class="metric"><span>未测评技能</span><b>${skills.length-measuredIds.length} <small style="font-size:14px;color:#cbd5e1;font-weight:500">/ 平台 ${skills.length} 项</small></b></div>
+        <div class="metric"><span>覆盖技能分类</span><b>${catCount} <small style="font-size:14px;color:#cbd5e1;font-weight:500">/ ${cats.length}</small></b></div>
         <div class="metric"><span>掌握及以上</span><b>${solid} <small style="font-size:14px;color:#cbd5e1;font-weight:500">/ ${measuredIds.length} 项已测</small></b></div>
         <div class="metric"><span>最近测评</span><b style="font-size:17px">${lastDate}</b></div>
-      </div>
+      </div>`;
+      if (!measuredIds.length) {
+        return `${summary}${tabs}<div class="report-cta"><div><b>暂无${sourceName}技能成绩</b><p>${isPublic?'完成任意一项公开测评后，这里会生成对应的技能档案':'企业指派测评结果公布后，这里会展示对应的技能成绩'}</p></div><button class="btn btn-primary" data-stu-nav="tasks">${isPublic?'去参加公开测评':'查看我的测评'}</button></div>`;
+      }
+      return `${summary}${tabs}
       ${cats.map(cat=>{
         const catSkills = skills.filter(s=>s.category===cat);
         const measured = catSkills.filter(s=>records[s.id]);
@@ -2257,7 +2493,7 @@
         </section>`;
       }).join('')}
       ${measuredIds.length < skills.length
-        ? `<div class="prof-empty-note">${ico.shield}还有 ${skills.length - measuredIds.length} 项标准技能尚未测评，等待教师分配包含这些技能的测评任务后即可解锁</div>`
+        ? `<div class="prof-empty-note">${ico.shield}${isPublic?`公开测评已覆盖 ${measuredIds.length} 项技能，可在「我的测评」页面下方继续自主选测`:`企业指派成绩仅统计管理员指派且已公布结果的测评`}</div>`
         : ''}`;
     }
 
@@ -2265,14 +2501,17 @@
       const latest = latestOf(sk.id);
       const best = Math.max(...rs.map(r=>r.score));
       const date = latest.submittedAt.slice(0,10);
+      const open = state.profileOpen === sk.id;
       return `<div class="prof-card">
-        <div class="pc-head"><h4>${sk.name} <small style="font-weight:400;font-size:12px;color:#cbd5e1">${kpCount(sk.id)} 个知识点</small></h4>${rs.length>1?`<span class="badge badge-blue">测过 ${rs.length} 次</span>`:''}</div>
-        <div class="pc-score"><b>${latest.score}</b><small>/300</small><em>${levelOf(latest.score)}</em></div>
+        <div class="pc-head"><h4>${sk.name} <small style="font-weight:400;font-size:12px;color:#cbd5e1">${kpCount(sk.id)} 个知识点</small></h4><div class="role-badges"><span class="badge ${latest.source==='公开测评'?'badge-blue':'badge-gray'}">${latest.source}</span>${rs.length>1?`<span class="badge badge-blue">测过 ${rs.length} 次</span>`:''}</div></div>
+        <div class="pc-score"><b>${latest.score}</b><small>/100</small><em>${levelOf(latest)}</em></div>
         <div class="bar-track"><i style="width:${pctOf(latest.score)}%"></i></div>
         <div class="pc-meta">
-          <span>最近测评 ${date} · 来自「${latest.task}」</span>
+          <span>最近测评 ${date} · ${latest.source}「${latest.task}」</span>
           ${best>latest.score?`<span class="pc-best">历史最高 ${best}</span>`:''}
         </div>
+        ${rs.length>1?`<button class="history-toggle" data-profile-history="${sk.id}">${open?'收起':'展开'}历次成绩 ${open?'⌃':'⌄'}</button>`:''}
+        ${open?`<div class="history-list">${rs.slice().sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt)).map(r=>`<div class="history-row"><b>${r.task}</b><strong>${r.score}</strong><span>${r.submittedAt.slice(0,16)} · ${r.source} · ${levelOf(r)}</span></div>`).join('')}</div>`:''}
       </div>`;
     }
 
@@ -2339,6 +2578,13 @@
       { title:`当「${name}」相关方案出现问题时，首先应当？`, options:['定位问题的真实原因再决定处理方式','立即整体重做','等待问题自行消失','直接更换技术方案'] }
     ];
     const examQuestions = () => questionBank[state.currentSkillId] || genericQuestions(skillName(state.currentSkillId));
+    const MAX_Q = 30;
+    // 演示用：按技能确定性地模拟两种结束方式——能力判断完成、或答满上限
+    function examDone() {
+      const r = seedRand((state.currentSkillId || '') + 'end');
+      const count = r > 0.6 ? MAX_Q : 20 + Math.floor(r * 10);
+      return { count, reason: count >= MAX_Q ? 'max' : 'converge' };
+    }
     function examPage() {
       const questions = examQuestions();
       const q = questions[state.examIndex];
@@ -2351,7 +2597,7 @@
       const converge = Math.min(96, Math.round((state.examIndex + 1) / 25 * 100));
       return `<div class="exam-page">
         <header class="exam-bar">
-          <div><h4>${sk.name} · 技能测评</h4><p>${t.name} · AI 自适应出题，题量随作答动态收敛（演示 ${questions.length} 题）</p></div>
+          <div><h4>${sk.name} · 技能测评</h4><p>${t.name} · AI 自适应出题，题量随作答动态调整（演示 ${questions.length} 题）</p></div>
           <div class="monitor">
             <span class="mon-pill"><i></i>摄像头监控中</span>
             <span class="mon-pill"><i></i>屏幕监控中</span>
@@ -2365,7 +2611,7 @@
             <div class="options">${q.options.map((o,i)=>`<label class="option ${state.answers[state.examIndex]===i?'selected':''}"><input type="radio" name="answer" value="${i}" ${state.answers[state.examIndex]===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${o}</span></label>`).join('')}</div>
             <div class="exam-actions" style="justify-content:flex-end">
               ${isLast
-                ? `<button class="btn btn-primary" data-submit-exam ${picked?'':'disabled'}>提交本技能测评</button>`
+                ? `<button class="btn btn-primary" data-submit-exam ${picked?'':'disabled'}>确认作答，完成测评</button>`
                 : `<button class="btn btn-primary" data-exam-next ${picked?'':'disabled'}>确认作答，下一题 ${ico.arrowRight}</button>`}
             </div>
             ${picked?'':`<p class="exam-hint">请选择一个选项后继续，作答提交后不可返回修改。</p>`}
@@ -2374,11 +2620,11 @@
             <h3>作答进度 <span>已答 ${answered} 题</span></h3>
             <div class="cat-prog">
               <div class="bar-track"><i style="width:${converge}%"></i></div>
-              <span>预计 20~30 题，能力估计收敛后自动结束</span>
+              <span>预计 20~30 题，能力判断稳定后自动结束，最多 30 题</span>
             </div>
             <div class="cat-note">
               <b>${ico.target} AI 动态精准测评</b>
-              <p>每答一题，引擎会重新估计你的能力值并推送难度匹配的下一题。因此题目<em>不可返回修改</em>，每位同学的题量与题目也各不相同。</p>
+              <p>每答一题，系统会重新判断你的水平并推送难度匹配的下一题。因此题目<em>不可返回修改</em>，每个人的题量与题目也各不相同。</p>
             </div>
             <p class="exam-tip">提交后立即生成本技能得分，该技能不可重考。测评任务中的其他技能需分别单独开考。</p>
           </aside>
@@ -2392,31 +2638,92 @@
 
     function openModal(type) {
       const root = $('#modal-root');
-      if (type === 'import') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>批量导入学员</h2><button class="close" data-close>×</button></div><div class="modal-body"><button class="btn btn-soft btn-sm" data-download>↓ 下载标准模板</button><div class="dropzone" style="margin-top:16px"><b>拖拽 Excel 文件到此处</b><p>支持 .xlsx / .xls，文件不超过 10MB</p><button class="btn btn-ghost btn-sm" data-import-file>选择演示文件</button></div><div class="import-note">导入仅创建学员账号，不绑定技能。技能组合与学员指派统一在「创建测评」中完成。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-import>确认导入</button></div></div></div>`;
+      if (type === 'trial') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>申请试用</h2><button class="close" data-close>×</button></div><div class="modal-body">
+        <p class="trial-intro">请留下联系信息，我们将结合你的使用场景安排产品试用。</p>
+        <div class="field"><label>姓名<span class="req">*</span></label><input class="input" id="trial-name" autocomplete="name" placeholder="请输入姓名"><div class="field-error" id="trial-name-error"></div></div>
+        <div class="field"><label>手机号<span class="req">*</span></label><input class="input" id="trial-phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="请输入 11 位手机号"><div class="field-error" id="trial-phone-error"></div></div>
+        <div class="field"><label>公司名称</label><input class="input" id="trial-company" autocomplete="organization" placeholder="请输入公司名称（选填）"><div class="field-error"></div></div>
+        <p class="trial-privacy">提交即表示同意工作人员通过手机号与你联系，所填信息仅用于本次试用沟通。</p>
+      </div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-trial>提交申请</button></div></div></div>`;
+      if (type === 'firstPassword') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>首次登录，请修改密码</h2></div><div class="modal-body">
+        <div class="password-alert"><b>!</b><span>为确保账号安全，首次登录必须设置新密码，修改成功后方可进入考生端。</span></div>
+        <p class="password-user">当前用户：<b>林晓宇</b></p>
+        <div class="field password-current-field"><label>当前密码<span class="req">*</span></label><input class="input" id="first-current-password" type="password" autocomplete="current-password" placeholder="请输入当前密码"><div class="field-error" id="first-current-password-error"></div></div>
+        <div class="field password-new-field"><label>新密码<span class="req">*</span></label><input class="input" id="first-new-password" type="password" autocomplete="new-password" placeholder="请输入新密码"><div class="field-error" id="first-new-password-error"></div></div>
+        <ul class="password-rules"><li id="pwd-rule-length">至少 8 个字符</li><li id="pwd-rule-types">必须包含大写字母、小写字母和数字</li></ul>
+        <div class="field"><label>确认新密码<span class="req">*</span></label><input class="input" id="first-confirm-password" type="password" autocomplete="new-password" placeholder="请再次输入新密码"><div class="field-error" id="first-confirm-password-error"></div></div>
+      </div><div class="modal-foot"><button class="btn btn-primary" data-confirm-first-password disabled>确认修改</button></div></div></div>`;
+      if (type === 'import') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>批量导入考生</h2><button class="close" data-close>×</button></div><div class="modal-body"><button class="btn btn-soft btn-sm" data-download>↓ 下载标准模板</button><div class="dropzone" style="margin-top:16px"><b>拖拽 Excel 文件到此处</b><p>支持 .xlsx / .xls，文件不超过 10MB</p><button class="btn btn-ghost btn-sm" data-import-file>选择演示文件</button></div><div class="import-note">导入仅创建考生账号，不绑定技能。技能组合与考生指派统一在「创建测评」中完成。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-import>确认导入</button></div></div></div>`;
+      if (type === 'importAssess') root.innerHTML = importAssessModal();
       if (type === 'batch') root.innerHTML = batchModal();
-      if (type === 'dept') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>添加子部门</h2><button class="close" data-close>×</button></div><div class="modal-body"><div class="field"><label>子部门名称<span class="req">*</span></label><input class="input" id="dept-name" placeholder="如：软件工程 2303"></div><div class="import-note">将在「${ROOT_DEPT}」下创建子部门，创建后即可在添加学员时选择。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-dept>确认添加</button></div></div></div>`;
-      if (type === 'resetPwd') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>重置密码</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">${state.resetTarget?`确定为学员「<b style="color:#2563eb">${stuById(state.resetTarget).name}</b>」（${stuById(state.resetTarget).account}）重置密码？`:`确定为选中的 <b style="color:#2563eb">${state.checkedStudents.length}</b> 名学员重置密码？`}</p><div class="import-note">重置后密码统一恢复为初始密码 123456，学员下次登录时需重新设置。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-reset>确定重置</button></div></div></div>`;
+      if (type === 'dept') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>添加子部门</h2><button class="close" data-close>×</button></div><div class="modal-body"><div class="field"><label>子部门名称<span class="req">*</span></label><input class="input" id="dept-name" placeholder="如：软件工程 2303"></div><div class="import-note">将在「${ROOT_DEPT}」下创建子部门，创建后即可在添加考生时选择。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-dept>确认添加</button></div></div></div>`;
+      if (type === 'resetPwd') root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>重置密码</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">${state.resetTarget?`确定为考生「<b style="color:#2563eb">${stuById(state.resetTarget).name}</b>」（${stuById(state.resetTarget).account}）重置密码？`:`确定为选中的 <b style="color:#2563eb">${state.checkedStudents.length}</b> 名考生重置密码？`}</p><div class="import-note">重置后密码统一恢复为初始密码 123456，考生下次登录时需重新设置。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-confirm-reset>确定重置</button></div></div></div>`;
       if (type === 'delStudent') {
         const c = candidates.find(x => x.id === state.pendingDelete);
-        root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>删除学员</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">确定删除学员「<b>${c?.name}</b>」（${c?.account}）？</p><div class="import-note">删除后该学员将被移出所有已分配的测评任务，此操作不可恢复。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-danger" data-confirm-del>确认删除</button></div></div></div>`;
+        root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>删除考生</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">确定删除考生「<b>${c?.name}</b>」（${c?.account}）？</p><div class="import-note">删除后该考生将被移出所有已分配的测评任务，此操作不可恢复。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-danger" data-confirm-del>确认删除</button></div></div></div>`;
+      }
+      if (type === 'revokeAdmin') {
+        const d=state.pendingAdminSave;
+        root.innerHTML=`<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>取消管理员权限</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">确定取消「<b>${d?.name||''}</b>」的企业管理员权限？</p><div class="import-note">取消后，该账号将不能进入企业管理后台，但仍可作为普通考生登录考生端。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-danger" data-confirm-revoke-admin>确认取消</button></div></div></div>`;
+      }
+      if (type === 'removeCandidate') {
+        const [aid,cid] = (state.pendingRemove || '|').split('|');
+        const c = stuById(cid), a = assessById(aid);
+        root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>移除考生</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#475569">确定将「<b>${c.name}</b>」从测评「<b>${a?.name||''}</b>」中移除？</p><div class="import-note">该考生已产生的测评记录将一并从当前结果列表中移除，此操作不可恢复。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-danger" data-confirm-remove>确认移除</button></div></div></div>`;
+      }
+      if (type === 'evidence') {
+        const e=anomalyEvents.find(x=>x.id===state.currentEvidenceId);
+        root.innerHTML=`<div class="modal-layer"><div class="modal"><div class="modal-head"><h2>${e?.type||'异常截图'}</h2><button class="close" data-close>×</button></div><div class="modal-body">
+          <div class="evidence-thumb evidence-large ${e?.evidence||'screen'}"></div>
+          <div class="import-preview" style="margin-top:16px"><div><span>所属技能</span><b>${skillName(e?.skillId)}</b></div><div><span>发生时间</span><b>${e?.at||'--'}</b></div><div><span>发生题目</span><b>第 ${e?.question||'--'} 题</b></div><div><span>异常说明</span><b>${e?.desc||'--'}</b></div></div>
+        </div><div class="modal-foot"><button class="btn btn-primary" data-close>关闭</button></div></div></div>`;
       }
       if (type === 'submit') {
         const sk = skillOf(state.currentSkillId);
-        const total = examQuestions().length;
-        const answered = Object.keys(state.answers).length;
-        const left = total - answered;
-        root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>提交「${sk.name}」测评</h2><button class="close" data-close>×</button></div><div class="modal-body"><p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#475569">你已作答 <b style="color:#2563eb">${answered}</b> 题${left?`，当前题目尚未作答，未作答部分不得分。`:'，自适应引擎已判定能力估计收敛，可以提交。'}</p><div class="import-note">提交后系统将立即生成该技能的独立得分与能力等级，本技能不可重考。测评任务中的其他技能需返回测评详情后分别开考。</div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>继续作答</button><button class="btn btn-primary" data-confirm-submit>确认提交</button></div></div></div>`;
+        const task = taskById(state.currentTaskId);
+        const { count, reason } = examDone();
+        const byMax = reason === 'max';
+        root.innerHTML = `<div class="modal-layer"><div class="modal small"><div class="modal-head"><h2>${byMax?'已答满题目上限':'本项测评已完成'}</h2><button class="close" data-close>×</button></div><div class="modal-body">
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#475569">${byMax
+            ? `你已作答 <b style="color:#2563eb">${count}</b> 题，达到本项测评的题目上限，系统将按现有作答给出「${sk.name}」的能力结果。`
+            : `你已作答 <b style="color:#2563eb">${count}</b> 题，系统已经能够稳定判断你在「${sk.name}」上的能力水平，无需继续作答。`}</p>
+          <div class="import-note">${byMax
+            ? '题目上限为 30 题，答满上限说明作答结果波动较大，得分会略保守，建议巩固后再参加下一轮测评。'
+            : '出题会随作答动态调整，能力判断稳定后即自动结束，所以每个人的题量都不一样。'}提交后立即生成该技能得分，${task?.source==='public'?'本轮全部技能完成后可再次参加完整测评。':'本技能不可重考。'}</div>
+        </div><div class="modal-foot"><button class="btn btn-primary" data-confirm-submit>提交并查看成绩</button></div></div></div>`;
       }
       bindEvents();
+    }
+
+    function importAssessModal() {
+      const x = state.importAssess, stage = x.stage;
+      const step = stage === 'preview' ? 3 : stage === 'upload' ? 1 : 2;
+      let body = '';
+      if (stage === 'upload') body = `
+        <button class="btn btn-soft btn-sm" data-download>↓ 下载测评模板</button>
+        <div class="dropzone" style="margin-top:16px"><b>上传完整测评模板</b><p>含基本信息、测评技能、考生名单三张表；支持 .xlsx / .xls，不超过 10MB</p>
+          <button class="btn btn-primary btn-sm" data-import-valid>选择正确演示文件</button>
+          <button class="btn btn-ghost btn-sm" data-import-invalid>选择错误演示文件</button>
+        </div><div class="import-note">文件内任意一项校验失败都不会创建测评。请完整修正后重新上传，不支持跳过错误行。</div>`;
+      if (stage === 'error') body = `
+        <div class="import-errors"><h4>${x.file} 校验失败 · 共 ${x.errors.length} 项错误</h4>${x.errors.map(e=>`<div><span>${e.sheet}</span><span>第 ${e.row} 行</span><b>${e.field}</b><span>${e.message}</span></div>`).join('')}</div>
+        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-soft btn-sm" data-download-errors>下载错误明细</button><button class="btn btn-ghost btn-sm" data-import-retry>重新上传</button></div>`;
+      if (stage === 'preview') body = `
+        <div class="import-note" style="margin-bottom:16px">校验通过。确认后将直接创建并发布测评，以下为本次导入摘要。</div>
+        <div class="import-preview"><div><span>测评名称</span><b>后端方向能力测评（导入）</b></div><div><span>测评时间</span><b>${TODAY} 至 ${addDays(TODAY,14)}</b></div><div><span>标准技能</span><b>Java编程、MySQL开发、数据结构与算法</b></div><div><span>考生范围</span><b>技术一部、技术二部 · 13 人</b></div></div>
+        <div class="wide-table" style="margin-top:16px"><table><thead><tr><th>预览考生</th><th>部门</th><th>登录账号</th></tr></thead><tbody>${candidates.slice(0,3).map(c=>`<tr><td>${c.name}</td><td>${deptName(c.deptId)}</td><td>${c.phone}</td></tr>`).join('')}</tbody></table></div>`;
+      return `<div class="modal-layer"><div class="modal"><div class="modal-head"><h2>导入测评</h2><button class="close" data-close>×</button></div><div class="modal-body">
+        <div class="import-steps"><span class="${step>=1?'on':''}">1 上传模板</span><span class="${step>=2?'on':''}">2 完整校验</span><span class="${step>=3?'on':''}">3 预览并创建</span></div>${body}
+      </div><div class="modal-foot"><button class="btn btn-ghost" data-close>取消</button>${stage==='preview'?'<button class="btn btn-primary" data-confirm-import-assess>确认创建测评</button>':''}</div></div></div>`;
     }
     function batchModal() {
       const r = state.batchResult;
       const lines = state.batchText.split('\n').map(s=>s.trim()).filter(Boolean);
-      return `<div class="modal-layer"><div class="modal"><div class="modal-head"><h2>指派学员 - 批量查询学员</h2><button class="close" data-close>×</button></div>
+      return `<div class="modal-layer"><div class="modal"><div class="modal-head"><h2>指派考生 - 批量查询考生</h2><button class="close" data-close>×</button></div>
         <div class="modal-body"><div class="batch-layout">
           <div class="batch-left">
             <b>待校验 ${lines.length} 条数据</b>
-            <textarea id="batch-text" placeholder="请输入学员手机号、邮箱、学号进行批量查询，使用换行分割。您可在此处粘贴 Excel 中的列数据，每次校验支持 200 条数据。">${state.batchText}</textarea>
+            <textarea id="batch-text" placeholder="请输入考生手机号、邮箱、学号工号进行批量查询，使用换行分割。您可在此处粘贴 Excel 中的列数据，每次校验支持 200 条数据。">${state.batchText}</textarea>
             <button class="btn btn-primary" data-batch-check>校验</button>
           </div>
           <div class="batch-right">
@@ -2443,10 +2750,9 @@
       d.name = $('#wz-name').value.trim();
       c.start = $('#wz-start').value; c.end = $('#wz-end').value;
       const pick = n => document.querySelector(`input[name="${n}"]:checked`)?.value;
-      ['device','reportPublic','reportContent','resultPublic','resultContent','skillScorePublic','camera'].forEach(k=>{ const v=pick(k); if(v) c[k]=v; });
+      ['resultPublic','camera'].forEach(k=>{ const v=pick(k); if(v) c[k]=v; });
       c.switchRule = $('#wz-switch').checked;
       c.switchSeconds = $('#wz-sec').value; c.switchTimes = $('#wz-times').value;
-      c.retake = $('#wz-retake').value; c.phoneMonitor = $('#wz-phone').checked;
       if (!d.name) return '请输入测评名称';
       if (!c.start || !c.end) return '请选择测评起止时间';
       if (c.start > c.end) return '结束日期不能早于开始日期';
@@ -2478,7 +2784,7 @@
       });
       document.querySelectorAll('[data-wz-submit]').forEach(el=>el.onclick=()=>{
         const d = state.draft;
-        if (!d.candidateIds.length) return toast('请至少指派 1 名学员');
+        if (!d.candidateIds.length) return toast('请至少指派 1 名考生');
         if (state.editingAssessId) {
           const a = assessById(state.editingAssessId);
           Object.assign(a, { name:d.name, config:{...d.config}, skillIds:[...d.skillIds], candidateIds:[...d.candidateIds] });
@@ -2490,7 +2796,7 @@
           const progress = {}; d.candidateIds.forEach(cid=>progress[cid]={skills:{}});
           assessments.unshift({ id, name:d.name, createdAt:TODAY, skillIds:[...d.skillIds], candidateIds:[...d.candidateIds], status:'进行中', config:{...d.config}, progress });
           state.currentAssessId = id;
-          toast(`测评已创建并发布，共指派 ${d.candidateIds.length} 名学员`);
+          toast(`测评已创建并发布，共指派 ${d.candidateIds.length} 名考生`);
         }
         state.assessView='detail'; state.draft=null; state.editingAssessId=null; render();
       });
@@ -2505,11 +2811,16 @@
       document.querySelectorAll('[data-skill-cat]').forEach(el=>el.onclick=()=>{
         state.skillCat=el.dataset.skillCat; state.skillSearch=''; render();
       });
-      document.querySelectorAll('[data-pick-skill]').forEach(el=>el.onclick=()=>{
+      document.querySelectorAll('[data-pick-skill]').forEach(el=>el.onclick=e=>{
+        e.stopPropagation();
         const id = el.dataset.pickSkill, s = state.draft.skillIds;
         state.draft.skillIds = s.includes(id) ? s.filter(x=>x!==id) : [...s, id];
         render();
       });
+      document.querySelectorAll('[data-kp-open]').forEach(el=>el.onclick=e=>{
+        e.stopPropagation(); state.kpOpen = el.dataset.kpOpen || null; render();
+      });
+      document.querySelectorAll('[data-skill-clear]').forEach(el=>el.onclick=()=>{ state.draft.skillIds=[]; render(); });
       document.querySelectorAll('[data-skill-all]').forEach(el=>el.onclick=()=>{
         state.draft.skillIds = state.draft.skillIds.length===skills.length ? [] : skills.map(s=>s.id); render();
       });
@@ -2538,7 +2849,7 @@
       if (bt) bt.oninput = () => { state.batchText = bt.value; };
       document.querySelectorAll('[data-batch-check]').forEach(el=>el.onclick=()=>{
         const lines = state.batchText.split('\n').map(s=>s.trim()).filter(Boolean);
-        if (!lines.length) return toast('请输入待校验的学员数据');
+        if (!lines.length) return toast('请输入待校验的考生数据');
         const pass = [], fail = [];
         lines.forEach(v=>{ const c = candidates.find(x=>x.phone===v||x.email===v||x.account===v||x.name===v); if(c && !pass.includes(c)) pass.push(c); else if(!c) fail.push(v); });
         state.batchResult = { pass, fail };
@@ -2547,25 +2858,41 @@
       document.querySelectorAll('[data-batch-add]').forEach(el=>el.onclick=()=>{
         const ids = state.batchResult.pass.map(c=>c.id);
         state.draft.candidateIds = [...new Set([...state.draft.candidateIds, ...ids])];
-        state.batchText=''; state.batchResult=null; closeModal(); render(); toast(`已添加 ${ids.length} 名学员到已选列表`);
+        state.batchText=''; state.batchResult=null; closeModal(); render(); toast(`已添加 ${ids.length} 名考生到已选列表`);
       });
 
-      document.querySelectorAll('[data-assess-detail]').forEach(el=>el.onclick=()=>{state.currentAssessId=el.dataset.assessDetail;state.adminTab='assessments';state.assessView='detail';state.detailTab='progress';state.detailSearch='';render();});
+      document.querySelectorAll('[data-assess-detail]').forEach(el=>el.onclick=()=>{state.currentAssessId=el.dataset.assessDetail;state.adminTab='assessments';state.assessView='detail';state.detailSearch='';render();});
       document.querySelectorAll('[data-assess-back]').forEach(el=>el.onclick=()=>{state.assessView='list';render();});
-      document.querySelectorAll('[data-detail-tab]').forEach(el=>el.onclick=()=>{state.detailTab=el.dataset.detailTab;render();});
+      document.querySelectorAll('[data-anomaly-detail]').forEach(el=>el.onclick=()=>{
+        const [aid,cid]=el.dataset.anomalyDetail.split('|');
+        state.currentAssessId=aid;state.currentAnomalyCandidateId=cid;state.anomalySkill='all';state.anomalyType='all';state.assessView='anomaly';render();
+      });
+      document.querySelectorAll('[data-anomaly-back]').forEach(el=>el.onclick=()=>{state.assessView='detail';state.currentAnomalyCandidateId=null;render();});
+      const anomalySkill=document.querySelector('[data-anomaly-skill]');
+      if(anomalySkill)anomalySkill.onchange=()=>{state.anomalySkill=anomalySkill.value;render();};
+      const anomalyType=document.querySelector('[data-anomaly-type]');
+      if(anomalyType)anomalyType.onchange=()=>{state.anomalyType=anomalyType.value;render();};
+      document.querySelectorAll('[data-evidence]').forEach(el=>el.onclick=()=>{state.currentEvidenceId=el.dataset.evidence;openModal('evidence');});
       document.querySelectorAll('[data-quick-create]').forEach(el=>el.onclick=()=>{state.adminTab='assessments';openWizard(null);});
       document.querySelectorAll('[data-quick-student]').forEach(el=>el.onclick=()=>{state.adminTab='people';state.peopleView='form';state.editingId=null;render();});
       const dSearch2 = document.querySelector('[data-detail-search]');
       if (dSearch2) dSearch2.oninput = () => { state.detailSearch=dSearch2.value; state.focusKey='detail-search'; render(); };
-      document.querySelectorAll('[data-detail-remove]').forEach(el=>el.onclick=()=>{
-        const [aid,cid] = el.dataset.detailRemove.split('|'); const a = assessById(aid);
-        a.candidateIds = a.candidateIds.filter(x=>x!==cid); delete a.progress[cid];
-        render(); toast('已移除该学员');
-      });
+      document.querySelectorAll('[data-detail-remove]').forEach(el=>el.onclick=()=>{state.pendingRemove=el.dataset.detailRemove;openModal('removeCandidate');});
       document.querySelectorAll('[data-detail-add]').forEach(el=>el.onclick=()=>openWizard(el.dataset.detailAdd, 3));
     }
 
-    function closeModal() { state.resetTarget = null; $('#modal-root').innerHTML = ''; }
+    function applyStudentSave(d) {
+      if(d.editingId){
+        const c=candidates.find(x=>x.id===d.editingId);
+        Object.assign(c,{name:d.name,account:d.account,deptId:d.deptId,phone:d.phone,email:d.email,adminRole:d.adminRole});
+        toast('考生信息及账号权限已更新');
+      } else {
+        candidates.push({id:'s'+Date.now(),name:d.name,account:d.account,deptId:d.deptId,phone:d.phone,email:d.email,status:'正常',adminRole:d.adminRole,rights:{ordinary:'active'}});
+        toast(`已创建考生账号：${d.name}`);
+      }
+      state.peopleView='list';state.editingId=null;render();
+    }
+    function closeModal() { state.resetTarget = null; state.pendingRemove = null; state.pendingAdminSave = null; state.pendingSystemAdminId = null; state.currentEvidenceId = null; $('#modal-root').innerHTML = ''; }
     function toast(text) {
       document.querySelectorAll('.toast').forEach(x=>x.remove());
       const t = document.createElement('div'); t.className='toast'; t.textContent=text; document.body.appendChild(t);
@@ -2574,16 +2901,92 @@
 
     function bindEvents() {
       document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>{state.page=el.dataset.page; state.role=null; closeModal(); render();});
-      document.querySelectorAll('[data-login]').forEach(el=>el.onclick=()=>{state.role=el.dataset.login; state.page=state.role==='admin'?'admin':'student'; state.studentPage='tasks'; render();});
+      document.querySelectorAll('[data-login]').forEach(el=>el.onclick=()=>{
+        state.role=el.dataset.login;
+        state.page=state.role==='admin'?'admin':'student';
+        state.studentPage='tasks'; render();
+        if(state.role==='student'&&!state.studentPasswordChanged)openModal('firstPassword');
+      });
       document.querySelectorAll('[data-login-type]').forEach(el=>el.onclick=()=>{state.loginType=el.dataset.loginType; render();});
+      document.querySelectorAll('[data-public-site-tab]').forEach(el=>el.onclick=()=>{state.publicSiteTab=el.dataset.publicSiteTab;render();});
       document.querySelectorAll('[data-home-cat]').forEach(el=>el.onclick=()=>{state.homeCat=el.dataset.homeCat; render();});
+      document.querySelectorAll('[data-trial]').forEach(el=>el.onclick=()=>openModal('trial'));
+      document.querySelectorAll('[data-confirm-trial]').forEach(el=>el.onclick=()=>{
+        const name=$('#trial-name').value.trim();
+        const phone=$('#trial-phone').value.trim();
+        const company=$('#trial-company').value.trim();
+        const nameInput=$('#trial-name'), phoneInput=$('#trial-phone');
+        const nameError=$('#trial-name-error'), phoneError=$('#trial-phone-error');
+        nameInput.classList.remove('invalid');phoneInput.classList.remove('invalid');
+        nameError.textContent='';phoneError.textContent='';
+        let invalid=false;
+        if(!name){nameInput.classList.add('invalid');nameError.textContent='请输入姓名';invalid=true;}
+        if(!phone){phoneInput.classList.add('invalid');phoneError.textContent='请输入手机号';invalid=true;}
+        else if(!/^1[3-9]\d{9}$/.test(phone)){phoneInput.classList.add('invalid');phoneError.textContent='请输入正确的 11 位手机号';invalid=true;}
+        if(invalid){(!name?nameInput:phoneInput).focus();return;}
+        trialLeads.push({name,phone,company,submittedAt:new Date().toISOString()});
+        closeModal();toast('申请已提交，我们会尽快与您联系');
+      });
+      ['trial-name','trial-phone'].forEach(id=>{const input=$(`#${id}`);if(input)input.oninput=()=>{input.classList.remove('invalid');$(`#${id}-error`).textContent='';};});
+      const currentPassword=$('#first-current-password'),newPassword=$('#first-new-password'),confirmPassword=$('#first-confirm-password');
+      if(currentPassword&&newPassword&&confirmPassword){
+        const validateFirstPassword=(showErrors=false)=>{
+          const current=currentPassword.value,pwd=newPassword.value,confirm=confirmPassword.value;
+          const currentOk=current==='123456';
+          const lengthOk=pwd.length>=8;
+          const typesOk=/[A-Z]/.test(pwd)&&/[a-z]/.test(pwd)&&/\d/.test(pwd);
+          const matchOk=confirm.length>0&&pwd===confirm;
+          currentPassword.classList.toggle('invalid',showErrors&&!currentOk);
+          $('#pwd-rule-length').classList.toggle('ok',lengthOk);
+          $('#pwd-rule-types').classList.toggle('ok',typesOk);
+          newPassword.classList.toggle('invalid',showErrors&&(!lengthOk||!typesOk));
+          confirmPassword.classList.toggle('invalid',(showErrors||confirm.length>0)&&!matchOk);
+          $('#first-current-password-error').textContent=showErrors&&!currentOk?'当前密码不正确（演示密码：123456）':'';
+          $('#first-new-password-error').textContent=showErrors&&(!lengthOk||!typesOk)?'请按密码规则设置新密码':'';
+          $('#first-confirm-password-error').textContent=(showErrors||confirm.length>0)&&!matchOk?'两次输入的密码不一致':'';
+          $('[data-confirm-first-password]').disabled=!(currentOk&&lengthOk&&typesOk&&matchOk);
+          return currentOk&&lengthOk&&typesOk&&matchOk;
+        };
+        currentPassword.oninput=()=>validateFirstPassword(false);
+        newPassword.oninput=()=>validateFirstPassword(false);
+        confirmPassword.oninput=()=>validateFirstPassword(false);
+        $('[data-confirm-first-password]').onclick=()=>{
+          if(!validateFirstPassword(true))return;
+          state.studentPasswordChanged=true;
+          closeModal();
+          toast('密码修改成功，欢迎进入考生端');
+        };
+        setTimeout(()=>currentPassword.focus(),0);
+      }
       document.querySelectorAll('[data-admin-tab]').forEach(el=>el.onclick=()=>{state.adminTab=el.dataset.adminTab; state.peopleView='list'; state.assessView='list'; render();});
-      document.querySelectorAll('[data-modal]').forEach(el=>el.onclick=()=>openModal(el.dataset.modal));
+      document.querySelectorAll('[data-modal]').forEach(el=>el.onclick=()=>{if(el.dataset.modal==='importAssess')state.importAssess={stage:'upload',file:'',errors:[]};openModal(el.dataset.modal);});
       document.querySelectorAll('[data-close]').forEach(el=>el.onclick=closeModal);
       document.querySelectorAll('[data-toast]').forEach(el=>el.onclick=()=>toast(el.dataset.toast));
       document.querySelectorAll('[data-download]').forEach(el=>el.onclick=()=>toast('标准模板已下载（原型演示）'));
-      document.querySelectorAll('[data-import-file]').forEach(el=>el.onclick=()=>toast('已选择：2026级学员名单.xlsx'));
-      document.querySelectorAll('[data-confirm-import]').forEach(el=>el.onclick=()=>{candidates.push({id:'s'+Date.now(),name:'赵文博',account:'2023040127',deptId:'d4',phone:'13810240007',email:'zhaowb@stu.edu.cn',status:'正常'});closeModal();render();toast('导入完成：成功 1 人，失败 0 人');});
+      document.querySelectorAll('[data-import-file]').forEach(el=>el.onclick=()=>toast('已选择：考生名单.xlsx'));
+      document.querySelectorAll('[data-import-valid]').forEach(el=>el.onclick=()=>{
+        state.importAssess={stage:'preview',file:'测评导入模板_后端方向.xlsx',errors:[]};openModal('importAssess');
+      });
+      document.querySelectorAll('[data-import-invalid]').forEach(el=>el.onclick=()=>{
+        state.importAssess={stage:'error',file:'测评导入模板_含错误.xlsx',errors:[
+          {sheet:'基本信息',row:2,field:'结束时间',message:'结束时间不能早于开始时间'},
+          {sheet:'测评技能',row:4,field:'技能编码',message:'技能编码 python 不在标准技能库中'},
+          {sheet:'考生名单',row:7,field:'手机号/邮箱',message:'手机号和邮箱至少填写一项'}
+        ]};openModal('importAssess');
+      });
+      document.querySelectorAll('[data-import-retry]').forEach(el=>el.onclick=()=>{state.importAssess={stage:'upload',file:'',errors:[]};openModal('importAssess');});
+      document.querySelectorAll('[data-download-errors]').forEach(el=>el.onclick=()=>toast('错误明细已下载（原型演示）'));
+      document.querySelectorAll('[data-confirm-import-assess]').forEach(el=>el.onclick=()=>{
+        if(state.importAssess.stage!=='preview')return toast('请先完成文件校验');
+        const skillIds = ['java','mysql','algorithm'];
+        const candidateIds = candidates.filter(c=>['d1','d2'].includes(c.deptId)).map(c=>c.id);
+        const progress={};candidateIds.forEach(id=>progress[id]={skills:{}});
+        assessments.unshift({ id:'a'+Date.now(), name:'后端方向能力测评（导入）', createdAt:TODAY, skillIds, candidateIds, progress,
+          config:{ ...defaultConfig(), start:TODAY, end:addDays(TODAY,14) }, status:'进行中' });
+        state.importAssess={stage:'upload',file:'',errors:[]}; closeModal(); render();
+        toast(`导入完成：${skillIds.length} 项技能、${candidateIds.length} 名考生`);
+      });
+      document.querySelectorAll('[data-confirm-import]').forEach(el=>el.onclick=()=>{candidates.push({id:'s'+Date.now(),name:'赵文博',account:'E1031',deptId:'d4',phone:'13810240031',email:'zhaowb@example.com',status:'正常',adminRole:'none',rights:{ordinary:'active'}});closeModal();render();toast('导入完成：成功 1 人，失败 0 人');});
       document.querySelectorAll('[data-dept-filter]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-tree-toggle]')) return;state.deptFilter=el.dataset.deptFilter;state.peoplePage=1;state.checkedStudents=[];render();});
       document.querySelectorAll('[data-tree-toggle]').forEach(el=>el.onclick=()=>{state.treeOpen=!state.treeOpen;render();});
       document.querySelectorAll('[data-add-dept]').forEach(el=>el.onclick=()=>openModal('dept'));
@@ -2593,23 +2996,36 @@
       document.querySelectorAll('[data-cancel-student]').forEach(el=>el.onclick=()=>{state.peopleView='list';state.editingId=null;render();});
       document.querySelectorAll('[data-save-student]').forEach(el=>el.onclick=()=>{
         const name=$('#f-name').value.trim(), account=$('#f-account').value.trim(), deptId=$('#f-dept').value, phone=$('#f-phone').value.trim(), email=$('#f-email').value.trim();
-        if(!name||!account) return toast('请填写姓名和学号');
+        if(!name) return toast('请填写姓名');
         if(!phone&&!email) return toast('手机号和邮箱至少填写一项，用于登录');
         if(phone&&!/^1\d{10}$/.test(phone)) return toast('手机号格式不正确');
         if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('邮箱格式不正确');
-        if(candidates.some(c=>c.account===account&&c.id!==state.editingId)) return toast('该学号已存在');
-        if(state.editingId){ const c=candidates.find(x=>x.id===state.editingId); Object.assign(c,{name,account,deptId,phone,email}); toast('学员信息已更新'); }
-        else { candidates.push({id:'s'+Date.now(),name,account,deptId,phone,email,status:'正常'}); toast(`已创建学员账号：${name}`); }
-        state.peopleView='list';state.editingId=null;render();
+        if(account&&candidates.some(c=>c.account===account&&c.id!==state.editingId)) return toast('该学号/工号已存在');
+        const current=state.editingId?candidates.find(x=>x.id===state.editingId):null;
+        const adminRole=current?.adminRole==='system'?'system':$('#f-admin').checked?'admin':'none';
+        const data={editingId:state.editingId,name,account,deptId,phone,email,adminRole};
+        if(current?.adminRole==='admin'&&adminRole==='none'){state.pendingAdminSave=data;openModal('revokeAdmin');return;}
+        applyStudentSave(data);
+      });
+      document.querySelectorAll('[data-confirm-revoke-admin]').forEach(el=>el.onclick=()=>{
+        const data=state.pendingAdminSave;if(!data)return;
+        state.pendingAdminSave=null;$('#modal-root').innerHTML='';applyStudentSave(data);
       });
       document.querySelectorAll('[data-del-student]').forEach(el=>el.onclick=()=>{state.pendingDelete=el.dataset.delStudent;openModal('delStudent');});
       document.querySelectorAll('[data-confirm-del]').forEach(el=>el.onclick=()=>{
         const id=state.pendingDelete, c=candidates.find(x=>x.id===id);
         candidates=candidates.filter(x=>x.id!==id);
         assessments.forEach(a=>a.candidateIds=a.candidateIds.filter(x=>x!==id));
-        state.selectedCandidates=state.selectedCandidates.filter(x=>x!==id);
+        anomalyEvents=anomalyEvents.filter(e=>e.candidateId!==id);
+        if(state.draft?.candidateIds)state.draft.candidateIds=state.draft.candidateIds.filter(x=>x!==id);
         state.checkedStudents=state.checkedStudents.filter(x=>x!==id);
-        state.pendingDelete=null;closeModal();render();toast(`已删除学员：${c?.name||''}`);
+        state.pendingDelete=null;closeModal();render();toast(`已删除考生：${c?.name||''}`);
+      });
+      document.querySelectorAll('[data-confirm-remove]').forEach(el=>el.onclick=()=>{
+        const [aid,cid]=(state.pendingRemove||'|').split('|'), a=assessById(aid);
+        if(a){a.candidateIds=a.candidateIds.filter(x=>x!==cid);delete a.progress[cid];}
+        anomalyEvents=anomalyEvents.filter(e=>!(e.assessId===aid&&e.candidateId===cid));
+        state.pendingRemove=null;closeModal();render();toast('已从当前测评移除该考生');
       });
       document.querySelectorAll('[data-check-student]').forEach(el=>el.onchange=()=>{const id=el.dataset.checkStudent;state.checkedStudents=el.checked?[...state.checkedStudents,id]:state.checkedStudents.filter(x=>x!==id);render();});
       document.querySelectorAll('[data-check-all]').forEach(el=>el.onchange=()=>{
@@ -2620,13 +3036,13 @@
         state.checkedStudents=el.checked?[...new Set([...state.checkedStudents,...rows])]:state.checkedStudents.filter(x=>!rows.includes(x));
         render();
       });
-      document.querySelectorAll('[data-reset-pwd]').forEach(el=>el.onclick=()=>{if(!state.checkedStudents.length) return toast('请先勾选需要重置密码的学员');state.resetTarget=null;openModal('resetPwd');});
+      document.querySelectorAll('[data-reset-pwd]').forEach(el=>el.onclick=()=>{if(!state.checkedStudents.length) return toast('请先勾选需要重置密码的考生');state.resetTarget=null;openModal('resetPwd');});
       document.querySelectorAll('[data-reset-one]').forEach(el=>el.onclick=()=>{state.resetTarget=el.dataset.resetOne;openModal('resetPwd');});
       document.querySelectorAll('[data-confirm-reset]').forEach(el=>el.onclick=()=>{
         const one=state.resetTarget, n=state.checkedStudents.length;
         if(!one) state.checkedStudents=[];
         state.resetTarget=null; closeModal(); render();
-        toast(one?`已为 ${stuById(one).name} 重置密码（初始密码 123456）`:`已为 ${n} 名学员重置密码（初始密码 123456）`);
+        toast(one?`已为 ${stuById(one).name} 重置密码（初始密码 123456）`:`已为 ${n} 名考生重置密码（初始密码 123456）`);
       });
       document.querySelectorAll('[data-pager]').forEach(el=>el.onclick=()=>{const v=el.dataset.pager;state.peoplePage=v==='prev'?state.peoplePage-1:v==='next'?state.peoplePage+1:Number(v);state.checkedStudents=[];render();});
       const pSearch = document.querySelector('[data-people-search]');
@@ -2638,12 +3054,20 @@
         if (f) { f.focus(); f.setSelectionRange(f.value.length,f.value.length); }
         state.focusKey = null;
       }
-      document.querySelectorAll('[data-export]').forEach(el=>el.onclick=()=>toast('成绩明细已导出为 Excel（原型演示）'));
       bindAssessEvents();
       document.querySelectorAll('[data-stu-nav]').forEach(el=>el.onclick=e=>{e.stopPropagation();state.studentPage=el.dataset.stuNav;state.page='student';render();});
       document.querySelectorAll('[data-open-task]').forEach(el=>el.onclick=e=>{e.stopPropagation();state.currentTaskId=el.dataset.openTask;state.studentPage='detail';state.page='student';render();});
-      document.querySelectorAll('[data-open-report]').forEach(el=>el.onclick=e=>{e.stopPropagation();state.currentTaskId=el.dataset.openReport;state.studentPage='report';state.page='student';render();});
-      document.querySelectorAll('[data-skill-result]').forEach(el=>el.onclick=e=>{e.stopPropagation();const [tid,sid]=el.dataset.skillResult.split('|');state.currentTaskId=tid;state.currentSkillId=sid;state.studentPage='skillResult';render();});
+      document.querySelectorAll('[data-task-tab]').forEach(el=>el.onclick=()=>{state.taskTab=el.dataset.taskTab;render();});
+      document.querySelectorAll('[data-scroll-public]').forEach(el=>el.onclick=()=>document.querySelector('#student-public-assess')?.scrollIntoView({behavior:'smooth',block:'start'}));
+      document.querySelectorAll('[data-profile-source]').forEach(el=>el.onclick=()=>{state.profileSource=el.dataset.profileSource;state.profileOpen=null;render();});
+      document.querySelectorAll('[data-profile-history]').forEach(el=>el.onclick=()=>{state.profileOpen=state.profileOpen===el.dataset.profileHistory?null:el.dataset.profileHistory;render();});
+      document.querySelectorAll('[data-public-restart]').forEach(el=>el.onclick=()=>{
+        const t=taskById(el.dataset.publicRestart);
+        if(!t||!isTaskDone(t))return;
+        t.attempts=[...(t.attempts||[]),{id:`${t.id}-a${Date.now()}`,completedAt:doneSkills(t).map(s=>s.submittedAt).sort().reverse()[0],skills:t.skills.map(s=>({...s}))}];
+        t.skills=t.skills.map(s=>({skillId:s.skillId,status:'todo',score:null,questions:s.questions||25,minutes:s.minutes||30}));
+        render();toast('已创建新一轮测评，历次成绩已保留');
+      });
       document.querySelectorAll('[data-start-check]').forEach(el=>el.onclick=e=>{e.stopPropagation();const [tid,sid]=el.dataset.startCheck.split('|');state.currentTaskId=tid;state.currentSkillId=sid;state.checks={camera:false,screen:false,identity:false};state.page='check';render();});
       document.querySelectorAll('[data-check]').forEach(el=>el.onclick=()=>{const k=el.dataset.check;state.checks[k]=true;render();toast(k==='identity'?'身份验证通过：林晓宇':'检测通过');});
       document.querySelectorAll('[data-back-detail]').forEach(el=>el.onclick=()=>{state.page='student';state.studentPage='detail';render();});
@@ -2655,13 +3079,14 @@
         const t=taskById(state.currentTaskId);
         const s=t.skills.find(x=>x.skillId===state.currentSkillId);
         s.status='done';
-        s.score=Math.min(288,204+Object.keys(state.answers).length*12+(s.questions%5)*3);
-        s.questions=examQuestions().length+18;
+        const rawScore=Math.min(288,204+Object.keys(state.answers).length*12+(s.questions%5)*3);
+        Object.assign(s,makeScore(rawScore));
+        s.questions=examDone().count;
         s.submittedAt='2026-08-04 14:26';
         closeModal();
-        state.page='student';state.studentPage='skillResult';state.examIndex=0;state.answers={};
+        state.page='student';state.studentPage='detail';state.examIndex=0;state.answers={};
         render();
-        toast(`${skillName(s.skillId)} 已提交，得分 ${s.score}/300 · ${levelOf(s.score)}`);
+        toast(`${skillName(s.skillId)} 已提交，得分 ${s.score}/100 · ${levelOf(s)}`);
       });
       document.querySelectorAll('.modal-layer').forEach(el=>el.onclick=e=>{if(e.target===el)closeModal();});
     }
